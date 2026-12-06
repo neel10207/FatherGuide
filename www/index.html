@@ -1,0 +1,2613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#E06D82" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="icons/icon-192.png" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Father Guide" />
+  <title>Father Guide — Pregnancy & Wellness Companion</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Quicksand & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['"Quicksand"', 'sans-serif'],
+          },
+          colors: {
+            cream: {
+              50: 'var(--c-cream-50, #FFFDFC)',
+              100: 'var(--c-cream-100, #FDF5F7)',
+              200: 'var(--c-cream-200, #F7E6EC)',
+            },
+            peach: {
+              50: 'var(--c-peach-50, #FFF3F6)',
+              100: 'var(--c-peach-100, #FFE2E9)',
+              200: 'var(--c-peach-200, #FFC2D1)',
+              400: 'var(--c-peach-400, #F0859B)',
+              500: 'var(--c-peach-500, #E0627D)',
+              600: 'var(--c-peach-600, #C44663)',
+            },
+            sage: {
+              50: 'var(--c-sage-50, #F2F7F6)',
+              100: 'var(--c-sage-100, #E0ECE9)',
+              200: 'var(--c-sage-200, #C0D8D3)',
+              500: 'var(--c-sage-500, #55827A)',
+              600: 'var(--c-sage-600, #3E665F)',
+              700: 'var(--c-sage-700, #284742)',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root, [data-palette="rose"] {
+      --c-cream-50: #FFFDFC;
+      --c-cream-100: #FDF5F7;
+      --c-cream-200: #F7E6EC;
+      --c-peach-50: #FFF3F6;
+      --c-peach-100: #FFE2E9;
+      --c-peach-200: #FFC2D1;
+      --c-peach-400: #F0859B;
+      --c-peach-500: #E0627D;
+      --c-peach-600: #C44663;
+      --c-sage-50: #F2F7F6;
+      --c-sage-100: #E0ECE9;
+      --c-sage-200: #C0D8D3;
+      --c-sage-500: #55827A;
+      --c-sage-600: #3E665F;
+      --c-sage-700: #284742;
+      --c-body-bg: #F6ECEF;
+    }
+    [data-palette="lavender"] {
+      --c-cream-50: #FEFCFF;
+      --c-cream-100: #F7F3FC;
+      --c-cream-200: #EBE2F7;
+      --c-peach-50: #F8F2FF;
+      --c-peach-100: #ECE0FF;
+      --c-peach-200: #D7C2FA;
+      --c-peach-400: #A580E8;
+      --c-peach-500: #8B60D6;
+      --c-peach-600: #6F43BA;
+      --c-sage-50: #F2F7F5;
+      --c-sage-100: #DFECE7;
+      --c-sage-200: #BFD8CF;
+      --c-sage-500: #4C8072;
+      --c-sage-600: #376357;
+      --c-sage-700: #23453C;
+      --c-body-bg: #EFEAF6;
+    }
+    [data-palette="peach"] {
+      --c-cream-50: #FFFDF9;
+      --c-cream-100: #FDF7EE;
+      --c-cream-200: #F8ECD9;
+      --c-peach-50: #FFF5F0;
+      --c-peach-100: #FFE6D9;
+      --c-peach-200: #FFCCB3;
+      --c-peach-400: #F49776;
+      --c-peach-500: #E87A56;
+      --c-peach-600: #D1603C;
+      --c-sage-50: #F3F7F4;
+      --c-sage-100: #E2ECE5;
+      --c-sage-200: #C5D9CC;
+      --c-sage-500: #6B9078;
+      --c-sage-600: #52755E;
+      --c-sage-700: #3D5947;
+      --c-body-bg: #F5EDE1;
+    }
+    body {
+      background-color: var(--c-body-bg);
+      color: #283633;
+      -webkit-tap-highlight-color: transparent;
+    }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 4px;
+      height: 4px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C5D9CC;
+      border-radius: 9999px;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .tab-fade {
+      animation: fadeIn 0.25s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* Die-cut scrapbook sticker styling */
+    .diecut-sticker {
+      box-shadow: 0 3px 0 rgba(0, 0, 0, 0.08), 0 6px 14px rgba(232, 122, 86, 0.18);
+      border: 2.5px solid #FFFFFF;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col items-center bg-cream-100 selection:bg-peach-200">
+
+  <!-- App Shell Container (Mobile-first centered container) -->
+  <div class="w-full max-w-lg min-h-screen bg-cream-50 shadow-xl flex flex-col relative pb-24 border-x border-cream-200">
+
+    <!-- Sticky Header -->
+    <header class="sticky top-0 z-30 bg-cream-50/95 backdrop-blur-md border-b border-peach-100 px-4 py-3.5" style="padding-top: calc(0.875rem + max(env(safe-area-inset-top, 0px), var(--safe-area-inset-top, 0px)));">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-peach-400 to-peach-500 text-white flex items-center justify-center shadow-sm">
+            <i class="fa-solid fa-heart text-lg"></i>
+          </div>
+          <div>
+            <h1 class="font-display font-bold text-lg text-sage-700 leading-tight">Father Guide</h1>
+            <button onclick="openWeekModal()" class="inline-flex items-center gap-1.5 mt-0.5 px-2.5 py-0.5 rounded-full bg-sage-100 hover:bg-sage-200 text-sage-700 text-xs font-semibold transition">
+              <span id="header-week-badge">Week 18 • 2nd Trimester</span>
+              <i class="fa-solid fa-pen text-[10px] opacity-75"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5">
+          <!-- Color Theme Switcher Pills -->
+          <div class="flex items-center gap-1 bg-cream-100 px-2 py-1.5 rounded-xl border border-cream-200" title="Switch App Color Theme">
+            <button type="button" onclick="setAppPalette('rose')" data-pal="rose" aria-label="Blush Rose Theme" class="pal-dot w-4 h-4 rounded-full bg-[#E0627D] ring-2 ring-offset-1 ring-[#E0627D] transition"></button>
+            <button type="button" onclick="setAppPalette('lavender')" data-pal="lavender" aria-label="Lavender Calm Theme" class="pal-dot w-4 h-4 rounded-full bg-[#8B60D6] opacity-65 hover:opacity-100 transition"></button>
+            <button type="button" onclick="setAppPalette('peach')" data-pal="peach" aria-label="Warm Peach Theme" class="pal-dot w-4 h-4 rounded-full bg-[#E87A56] opacity-65 hover:opacity-100 transition"></button>
+          </div>
+
+          <button onclick="exportBackup()" title="Download JSON Backup" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-peach-100 hover:bg-peach-200 text-peach-600 text-xs font-semibold transition active:scale-95">
+            <i class="fa-solid fa-download"></i>
+            <span class="hidden sm:inline">Backup</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Toast Notification Banner -->
+    <div id="toast-box" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300">
+      <div class="bg-sage-700 text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2">
+        <i class="fa-solid fa-circle-check text-peach-200"></i>
+        <span id="toast-message">Saved!</span>
+      </div>
+    </div>
+
+    <!-- Main Dynamic Content Area -->
+    <main class="flex-1 px-4 pt-4 space-y-5">
+
+      <!-- ========================================== -->
+      <!-- TAB 1: TODAY (DAILY TRACKER)               -->
+      <!-- ========================================== -->
+      <section id="tab-today" class="tab-section tab-fade space-y-5">
+
+        <!-- Pregnancy Progress Card -->
+        <div class="rounded-3xl bg-gradient-to-br from-peach-100 via-peach-50 to-cream-100 p-5 border border-peach-200/70 shadow-sm">
+          <div class="flex justify-between items-start mb-3">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-wider text-peach-600" id="today-date-label">Today's Milestone</p>
+              <h2 class="font-display font-bold text-2xl text-sage-700 mt-0.5" id="today-week-title">Week 18 of 40</h2>
+              <p class="text-xs text-sage-600 mt-0.5" id="today-baby-size">Baby is about the size of a sweet potato 🍠</p>
+            </div>
+            <button onclick="openWeekModal()" class="p-2.5 rounded-2xl bg-white/80 hover:bg-white text-peach-600 shadow-sm transition" aria-label="Edit Week or Due Date">
+              <i class="fa-solid fa-sliders text-sm"></i>
+            </button>
+          </div>
+
+          <!-- Progress Bar -->
+          <div class="w-full bg-white/80 rounded-full h-3 p-0.5 border border-peach-200/50">
+            <div id="week-progress-bar" class="bg-gradient-to-r from-peach-400 to-sage-500 h-2 rounded-full transition-all duration-500" style="width: 45%;"></div>
+          </div>
+          <div class="flex justify-between text-[11px] font-medium text-sage-600 mt-2">
+            <span id="trimester-label">2nd Trimester</span>
+            <span id="weeks-remaining-label">22 weeks to go</span>
+          </div>
+        </div>
+
+        <!-- Daily Wellness Checklist -->
+        <div class="rounded-3xl bg-white p-5 border border-sage-100 shadow-sm space-y-3.5">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display font-bold text-base text-sage-700 flex items-center gap-2">
+              <i class="fa-solid fa-sparkles text-peach-500"></i> Daily Care Checklist
+            </h3>
+            <span id="checklist-progress-text" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-sage-50 text-sage-600">0/4 Done</span>
+          </div>
+
+          <!-- Water Counter Card -->
+          <div class="p-3.5 rounded-2xl bg-sage-50/80 border border-sage-100 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-white text-sky-500 flex items-center justify-center shadow-xs">
+                <i class="fa-solid fa-glass-water text-lg"></i>
+              </div>
+              <div>
+                <p class="font-semibold text-sm text-sage-700">Hydration Goal</p>
+                <p class="text-xs text-sage-600"><span id="water-count" class="font-bold text-sage-700">0</span> / 8 glasses today</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="updateWater(-1)" class="w-9 h-9 rounded-xl bg-white border border-sage-200 text-sage-700 font-bold hover:bg-sage-100 active:scale-95 transition flex items-center justify-center">
+                <i class="fa-solid fa-minus text-xs"></i>
+              </button>
+              <button onclick="updateWater(1)" class="w-9 h-9 rounded-xl bg-sage-500 text-white font-bold hover:bg-sage-600 active:scale-95 transition flex items-center justify-center shadow-xs">
+                <i class="fa-solid fa-plus text-xs"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Interactive Check Items -->
+          <div id="daily-checklist-container" class="space-y-2.5">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Mood & Symptom Logger -->
+        <div class="rounded-3xl bg-white p-5 border border-peach-100 shadow-sm space-y-3.5">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display font-bold text-base text-sage-700 flex items-center gap-2">
+              <i class="fa-solid fa-face-smile-beam text-peach-500"></i> How is Sapana feeling?
+            </h3>
+            <input type="date" id="mood-date-picker" onchange="loadMoodForDate()" class="text-xs font-medium bg-cream-100 text-sage-700 px-2.5 py-1.5 rounded-xl border border-cream-200 focus:outline-none focus:border-peach-400" />
+          </div>
+
+          <!-- Mood Selector Pills -->
+          <div class="grid grid-cols-5 gap-1.5" id="mood-selector">
+            <button type="button" onclick="selectMood('Happy')" data-mood="Happy" class="mood-btn flex flex-col items-center p-2 rounded-2xl border border-cream-200 bg-cream-50 hover:bg-peach-50 transition">
+              <span class="text-xl">😊</span>
+              <span class="text-[11px] font-medium mt-1 text-sage-700">Happy</span>
+            </button>
+            <button type="button" onclick="selectMood('Energetic')" data-mood="Energetic" class="mood-btn flex flex-col items-center p-2 rounded-2xl border border-cream-200 bg-cream-50 hover:bg-peach-50 transition">
+              <span class="text-xl">✨</span>
+              <span class="text-[11px] font-medium mt-1 text-sage-700">Active</span>
+            </button>
+            <button type="button" onclick="selectMood('Tired')" data-mood="Tired" class="mood-btn flex flex-col items-center p-2 rounded-2xl border border-cream-200 bg-cream-50 hover:bg-peach-50 transition">
+              <span class="text-xl">😴</span>
+              <span class="text-[11px] font-medium mt-1 text-sage-700">Tired</span>
+            </button>
+            <button type="button" onclick="selectMood('Nauseous')" data-mood="Nauseous" class="mood-btn flex flex-col items-center p-2 rounded-2xl border border-cream-200 bg-cream-50 hover:bg-peach-50 transition">
+              <span class="text-xl">🤢</span>
+              <span class="text-[11px] font-medium mt-1 text-sage-700">Queasy</span>
+            </button>
+            <button type="button" onclick="selectMood('Emotional')" data-mood="Emotional" class="mood-btn flex flex-col items-center p-2 rounded-2xl border border-cream-200 bg-cream-50 hover:bg-peach-50 transition">
+              <span class="text-xl">🥺</span>
+              <span class="text-[11px] font-medium mt-1 text-sage-700">Tender</span>
+            </button>
+          </div>
+
+          <div>
+            <label for="symptom-note-input" class="block text-xs font-medium text-sage-600 mb-1">Symptoms, baby kicks, or daily reflection</label>
+            <textarea id="symptom-note-input" rows="2" placeholder="e.g., Slept well, mild back stretch needed, craving mango..." class="w-full rounded-2xl bg-cream-50 border border-cream-200 p-3 text-sm text-sage-700 placeholder:text-sage-600/50 focus:outline-none focus:border-peach-400"></textarea>
+          </div>
+
+          <button onclick="saveDailyMoodLog()" class="w-full py-3 rounded-2xl bg-sage-500 hover:bg-sage-600 text-white font-semibold text-sm shadow-sm active:scale-[0.99] transition">
+            Save Today's Log
+          </button>
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- TAB 2: DIET PLAN (WEEKLY INDIAN NUTRITION) -->
+      <!-- ========================================== -->
+      <section id="tab-diet" class="tab-section tab-fade hidden space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="font-display font-bold text-xl text-sage-700">Nourishing Diet Plan</h2>
+            <p class="text-xs text-sage-600">Balanced Indian nutrition • Tap any meal to customize</p>
+          </div>
+          <button onclick="resetDefaultDiet()" class="text-xs text-peach-600 hover:underline font-medium">Reset Plan</button>
+        </div>
+
+        <!-- Horizontal Day Selector Pills -->
+        <div class="flex gap-2 overflow-x-auto no-scrollbar py-1" id="diet-day-tabs">
+          <!-- Populated by JS (Mon - Sun) -->
+        </div>
+
+        <!-- Meal Slots Container -->
+        <div id="diet-meals-container" class="space-y-3">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Cravings & Grocery Notes -->
+        <div class="rounded-3xl bg-peach-50/80 p-4 border border-peach-200/70 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display font-bold text-sm text-sage-700 flex items-center gap-2">
+              <i class="fa-solid fa-basket-shopping text-peach-500"></i> Cravings & Grocery Notes
+            </h3>
+            <span class="text-[11px] text-sage-600">Auto-saved</span>
+          </div>
+          <textarea id="cravings-notes-box" rows="3" oninput="saveCravingsNotes()" placeholder="Write healthy cravings, fruits to buy (pomegranate, coconut water, figs), or doctor diet tips..." class="w-full rounded-2xl bg-white border border-peach-200/80 p-3 text-sm text-sage-700 placeholder:text-sage-600/50 focus:outline-none focus:border-peach-400"></textarea>
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- TAB 3: EXERCISE & TIMER                    -->
+      <!-- ========================================== -->
+      <section id="tab-exercise" class="tab-section tab-fade hidden space-y-4">
+        <div>
+          <h2 class="font-display font-bold text-xl text-sage-700">Gentle Movement</h2>
+          <p class="text-xs text-sage-600">Trimester-safe prenatal routines & breathing</p>
+        </div>
+
+        <!-- Medical Disclaimer Banner -->
+        <div class="rounded-2xl bg-amber-50 border border-amber-200/80 p-3.5 flex items-start gap-3">
+          <i class="fa-solid fa-stethoscope text-amber-600 mt-0.5"></i>
+          <p class="text-xs text-amber-900 leading-relaxed">
+            <strong>Safety First:</strong> Always follow your gynecologist's advice before starting or continuing any exercise. Stop immediately if you feel dizzy, breathless, or any discomfort.
+          </p>
+        </div>
+
+        <!-- Interactive 15-Minute Countdown Timer Card -->
+        <div class="rounded-3xl bg-gradient-to-br from-sage-600 to-sage-700 text-white p-5 shadow-md">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-sage-100 flex items-center gap-1.5">
+              <i class="fa-solid fa-stopwatch"></i> Gentle Session Timer
+            </span>
+            <div class="flex gap-1.5">
+              <button onclick="setTimerPreset(10)" class="px-2 py-0.5 rounded-lg bg-white/15 hover:bg-white/25 text-[11px] font-medium transition">10m</button>
+              <button onclick="setTimerPreset(15)" class="px-2 py-0.5 rounded-lg bg-white/15 hover:bg-white/25 text-[11px] font-medium transition">15m</button>
+              <button onclick="setTimerPreset(30)" class="px-2 py-0.5 rounded-lg bg-white/15 hover:bg-white/25 text-[11px] font-medium transition">30m</button>
+            </div>
+          </div>
+
+          <div class="text-center my-3">
+            <div id="timer-display" class="font-display font-bold text-5xl tracking-wider">15:00</div>
+            <p id="timer-status-text" class="text-xs text-sage-200 mt-1">Take it slow, breathe deeply & stay hydrated</p>
+          </div>
+
+          <div class="flex items-center justify-center gap-3 mt-4">
+            <button id="timer-start-btn" onclick="toggleTimer()" class="flex-1 py-2.5 px-4 rounded-2xl bg-peach-400 hover:bg-peach-500 text-white font-bold text-sm shadow-sm transition active:scale-95 flex items-center justify-center gap-2">
+              <i class="fa-solid fa-play"></i> <span>Start</span>
+            </button>
+            <button onclick="resetTimer()" class="py-2.5 px-4 rounded-2xl bg-white/15 hover:bg-white/25 text-white font-semibold text-sm transition active:scale-95">
+              <i class="fa-solid fa-rotate-right"></i> Reset
+            </button>
+          </div>
+        </div>
+
+        <!-- Trimester Selector Tabs -->
+        <div class="grid grid-cols-3 gap-2 bg-cream-200/70 p-1.5 rounded-2xl">
+          <button onclick="selectExerciseTrimester(1)" id="trim-tab-1" class="trim-tab py-2 rounded-xl text-xs font-bold transition">1st Trimester</button>
+          <button onclick="selectExerciseTrimester(2)" id="trim-tab-2" class="trim-tab py-2 rounded-xl text-xs font-bold transition">2nd Trimester</button>
+          <button onclick="selectExerciseTrimester(3)" id="trim-tab-3" class="trim-tab py-2 rounded-xl text-xs font-bold transition">3rd Trimester</button>
+        </div>
+
+        <!-- Exercise Routine Checklist -->
+        <div id="exercise-list-container" class="space-y-3">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- TAB 4: MEMORIES SCRAPBOOK                  -->
+      <!-- ========================================== -->
+      <section id="tab-memories" class="tab-section tab-fade hidden space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h2 class="font-display font-bold text-xl text-sage-700">Journey Memories</h2>
+            <p class="text-xs text-sage-600">Swipeable story slides & cute stickers ✨</p>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button onclick="toggleMemoryViewMode()" id="mem-view-toggle-btn" class="px-3 py-2.5 rounded-2xl bg-sage-100 hover:bg-sage-200 text-sage-700 text-xs font-bold transition flex items-center gap-1.5" title="Switch View">
+              <i class="fa-solid fa-layer-group"></i>
+              <span id="mem-view-label">List</span>
+            </button>
+            <button onclick="openMemoryModal()" class="px-3.5 py-2.5 rounded-2xl bg-peach-500 hover:bg-peach-600 text-white text-xs font-bold shadow-sm flex items-center gap-1.5 active:scale-95 transition">
+              <i class="fa-solid fa-plus"></i> Add
+            </button>
+          </div>
+        </div>
+
+        <!-- Slide Navigation Controls (Visible in Slide Mode) -->
+        <div id="memory-slide-controls" class="flex items-center justify-between bg-white px-3.5 py-2 rounded-2xl border border-peach-100 shadow-2xs">
+          <button onclick="navigateMemorySlide(-1)" id="mem-prev-btn" class="w-8 h-8 rounded-xl bg-cream-100 hover:bg-peach-100 text-sage-700 disabled:opacity-35 flex items-center justify-center transition">
+            <i class="fa-solid fa-chevron-left text-xs"></i>
+          </button>
+          <div class="flex items-center gap-1.5" id="memory-slide-dots">
+            <!-- Populated by JS -->
+          </div>
+          <button onclick="navigateMemorySlide(1)" id="mem-next-btn" class="w-8 h-8 rounded-xl bg-cream-100 hover:bg-peach-100 text-sage-700 disabled:opacity-35 flex items-center justify-center transition">
+            <i class="fa-solid fa-chevron-right text-xs"></i>
+          </button>
+        </div>
+
+        <!-- Scrapbook Slide Deck / Timeline Container -->
+        <div id="memories-timeline-container" class="pb-4">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Fixed Bottom Navigation Bar (4 Tabs) -->
+    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-lg bg-white/95 backdrop-blur-md border-t border-cream-200 px-2 py-2 z-30 shadow-[0_-4px_20px_rgba(0,0,0,0.04)]" style="padding-bottom: calc(0.5rem + max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px)));">
+      <div class="grid grid-cols-4 gap-1">
+        <button onclick="switchTab('today')" data-tab="today" class="nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl text-sage-600 transition">
+          <i class="fa-solid fa-calendar-check text-lg mb-1"></i>
+          <span class="text-[11px] font-bold">Today</span>
+        </button>
+        <button onclick="switchTab('diet')" data-tab="diet" class="nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl text-sage-600 transition">
+          <i class="fa-solid fa-bowl-food text-lg mb-1"></i>
+          <span class="text-[11px] font-bold">Diet Plan</span>
+        </button>
+        <button onclick="switchTab('exercise')" data-tab="exercise" class="nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl text-sage-600 transition">
+          <i class="fa-solid fa-person-walking text-lg mb-1"></i>
+          <span class="text-[11px] font-bold">Exercise</span>
+        </button>
+        <button onclick="switchTab('memories')" data-tab="memories" class="nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl text-sage-600 transition">
+          <i class="fa-solid fa-camera-retro text-lg mb-1"></i>
+          <span class="text-[11px] font-bold">Memories</span>
+        </button>
+      </div>
+    </nav>
+
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL 1: EDIT WEEK / DUE DATE              -->
+  <!-- ========================================== -->
+  <div id="week-modal" class="fixed inset-0 z-50 hidden bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-5 shadow-2xl border border-peach-100 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display font-bold text-lg text-sage-700">Pregnancy Timeline</h3>
+        <button onclick="closeWeekModal()" class="w-8 h-8 rounded-full bg-cream-100 text-sage-600 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold text-sage-700 mb-1">Set Current Week (1 – 40)</label>
+          <input type="number" id="input-current-week" min="1" max="42" class="w-full rounded-2xl bg-cream-50 border border-cream-200 px-3.5 py-2.5 text-sm font-semibold text-sage-700 focus:outline-none focus:border-peach-400" />
+        </div>
+
+        <div class="relative flex py-1 items-center">
+          <div class="flex-grow border-t border-cream-200"></div>
+          <span class="flex-shrink mx-3 text-[11px] uppercase text-sage-600 font-semibold">Or calculate by Due Date</span>
+          <div class="flex-grow border-t border-cream-200"></div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-sage-700 mb-1">Estimated Due Date (EDD)</label>
+          <input type="date" id="input-due-date" onchange="calculateWeekFromDueDate()" class="w-full rounded-2xl bg-cream-50 border border-cream-200 px-3.5 py-2.5 text-sm text-sage-700 focus:outline-none focus:border-peach-400" />
+        </div>
+      </div>
+
+      <div class="flex gap-2 pt-2">
+        <button onclick="closeWeekModal()" class="flex-1 py-2.5 rounded-2xl bg-cream-100 text-sage-700 font-semibold text-sm">Cancel</button>
+        <button onclick="saveWeekSettings()" class="flex-1 py-2.5 rounded-2xl bg-peach-500 text-white font-bold text-sm shadow-sm">Update</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL 2: EDIT MEAL SLOT                    -->
+  <!-- ========================================== -->
+  <div id="meal-modal" class="fixed inset-0 z-50 hidden bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-5 shadow-2xl border border-sage-100 space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="font-display font-bold text-lg text-sage-700" id="meal-modal-title">Edit Meal</h3>
+          <p class="text-xs text-sage-600" id="meal-modal-subtitle">Monday • Breakfast</p>
+        </div>
+        <button onclick="closeMealModal()" class="w-8 h-8 rounded-full bg-cream-100 text-sage-600 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div>
+        <label class="block text-xs font-semibold text-sage-700 mb-1">Healthy Dish / Nutrition Note</label>
+        <textarea id="meal-edit-input" rows="3" class="w-full rounded-2xl bg-cream-50 border border-cream-200 p-3 text-sm text-sage-700 focus:outline-none focus:border-peach-400"></textarea>
+      </div>
+
+      <div class="flex gap-2">
+        <button onclick="closeMealModal()" class="flex-1 py-2.5 rounded-2xl bg-cream-100 text-sage-700 font-semibold text-sm">Cancel</button>
+        <button onclick="saveEditedMeal()" class="flex-1 py-2.5 rounded-2xl bg-sage-500 text-white font-bold text-sm shadow-sm">Save Meal</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL 3: ADD / EDIT MEMORY                 -->
+  <!-- ========================================== -->
+  <div id="memory-modal" class="fixed inset-0 z-50 hidden bg-black/40 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-md w-full p-5 shadow-2xl border border-peach-100 space-y-3.5 my-auto">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display font-bold text-lg text-sage-700" id="memory-modal-heading">New Journey Memory</h3>
+        <button onclick="closeMemoryModal()" class="w-8 h-8 rounded-full bg-cream-100 text-sage-600 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <input type="hidden" id="memory-edit-id" />
+
+      <div>
+        <label class="block text-xs font-semibold text-sage-700 mb-1">Milestone Title *</label>
+        <input type="text" id="mem-title" placeholder="e.g., First Tiny Flutter, Anatomy Scan Day" class="w-full rounded-2xl bg-cream-50 border border-cream-200 px-3.5 py-2.5 text-sm text-sage-700 focus:outline-none focus:border-peach-400" />
+      </div>
+
+      <!-- Sticker Picker -->
+      <div>
+        <div class="flex items-center justify-between mb-1.5">
+          <label class="block text-xs font-semibold text-sage-700">Milestone Stickers (Tap up to 4)</label>
+          <button type="button" onclick="clearSelectedStickers()" class="text-[11px] text-peach-600 font-semibold hover:underline">Clear</button>
+        </div>
+        <!-- Category Filter Pills -->
+        <div class="flex gap-1.5 mb-2 overflow-x-auto no-scrollbar">
+          <button type="button" onclick="setStickerCategory('all')" data-scat="all" class="scat-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-peach-500 text-white transition">All</button>
+          <button type="button" onclick="setStickerCategory('months')" data-scat="months" class="scat-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-cream-100 text-sage-700 transition">1st–9th Month</button>
+          <button type="button" onclick="setStickerCategory('moments')" data-scat="moments" class="scat-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-cream-100 text-sage-700 transition">Special Moments</button>
+        </div>
+        <div id="sticker-picker-grid" class="grid grid-cols-3 gap-2 bg-cream-50 p-2.5 rounded-2xl border border-cream-200 max-h-44 overflow-y-auto">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5">
+        <div>
+          <label class="block text-xs font-semibold text-sage-700 mb-1">Pregnancy Week</label>
+          <input type="number" id="mem-week" min="1" max="42" placeholder="e.g., 18" class="w-full rounded-2xl bg-cream-50 border border-cream-200 px-3.5 py-2.5 text-sm text-sage-700 focus:outline-none focus:border-peach-400" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-sage-700 mb-1">Date</label>
+          <input type="date" id="mem-date" class="w-full rounded-2xl bg-cream-50 border border-cream-200 px-3.5 py-2.5 text-sm text-sage-700 focus:outline-none focus:border-peach-400" />
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-xs font-semibold text-sage-700 mb-1">Photo (Optional)</label>
+        <div class="flex items-center gap-3">
+          <label class="flex-1 cursor-pointer rounded-2xl border border-dashed border-peach-400 bg-peach-50/50 hover:bg-peach-50 p-3 text-center transition">
+            <i class="fa-solid fa-image text-peach-500 mr-1.5"></i>
+            <span class="text-xs font-semibold text-peach-600">Choose Bump / Scan Photo</span>
+            <input type="file" id="mem-photo-input" accept="image/*" onchange="handleMemoryPhotoUpload(event)" class="hidden" />
+          </label>
+          <button type="button" id="mem-remove-photo-btn" onclick="clearMemoryPhoto()" class="hidden px-3 py-3 rounded-2xl bg-red-50 text-red-600 text-xs font-semibold">
+            Remove
+          </button>
+        </div>
+        <div id="mem-photo-preview-wrap" class="hidden mt-2 relative rounded-2xl overflow-hidden border border-cream-200 max-h-40">
+          <img id="mem-photo-preview" src="" alt="Preview" class="w-full h-40 object-cover" />
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-xs font-semibold text-sage-700 mb-1">Journal Note or Letter to Baby *</label>
+        <textarea id="mem-note" rows="3" placeholder="Write what happened today, how you felt, or a sweet message for your little one..." class="w-full rounded-2xl bg-cream-50 border border-cream-200 p-3 text-sm text-sage-700 focus:outline-none focus:border-peach-400"></textarea>
+      </div>
+
+      <div class="flex gap-2 pt-1">
+        <button onclick="closeMemoryModal()" class="flex-1 py-2.5 rounded-2xl bg-cream-100 text-sage-700 font-semibold text-sm">Cancel</button>
+        <button onclick="saveMemoryEntry()" class="flex-1 py-2.5 rounded-2xl bg-peach-500 text-white font-bold text-sm shadow-sm">Save Memory</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL 4: EXERCISE POSE GUIDE PREVIEW       -->
+  <!-- ========================================== -->
+  <div id="exercise-guide-modal" class="fixed inset-0 z-50 hidden bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-5 shadow-2xl border border-sage-100 space-y-4">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <span id="ex-guide-duration" class="px-2.5 py-0.5 rounded-full bg-peach-100 text-peach-600 text-[11px] font-bold">20–30 mins</span>
+          <h3 id="ex-guide-title" class="font-display font-bold text-lg text-sage-700 mt-1">Exercise Pose</h3>
+        </div>
+        <button onclick="closeExerciseGuide()" class="w-8 h-8 rounded-full bg-cream-100 text-sage-600 flex items-center justify-center shrink-0">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div id="ex-guide-illustration" class="w-full h-56 rounded-2xl bg-gradient-to-br from-peach-50 via-cream-50 to-sage-50 border border-sage-100 flex items-center justify-center overflow-hidden shadow-inner">
+        <!-- Detailed Woman Portrait Exercise Illustration injected by JS -->
+      </div>
+
+      <div class="flex items-center justify-between gap-2">
+        <label class="flex-1 cursor-pointer py-2 px-3 rounded-xl bg-peach-50 hover:bg-peach-100 border border-peach-200 text-peach-600 text-xs font-bold text-center transition">
+          <i class="fa-solid fa-camera mr-1"></i> Upload Custom Pose Photo
+          <input type="file" id="ex-custom-photo-input" accept="image/*" onchange="handleExerciseCustomPhoto(event)" class="hidden" />
+        </label>
+        <button type="button" id="ex-reset-photo-btn" onclick="resetExerciseCustomPhoto()" class="hidden py-2 px-3 rounded-xl bg-cream-100 hover:bg-cream-200 text-sage-700 text-xs font-bold transition">
+          Default Art
+        </button>
+      </div>
+
+      <div class="space-y-2">
+        <p class="text-xs font-bold uppercase tracking-wider text-sage-600">How to do it safely</p>
+        <p id="ex-guide-desc" class="text-sm text-sage-700 leading-relaxed"></p>
+        <ul id="ex-guide-steps" class="text-xs text-sage-600 space-y-1.5 bg-cream-50 p-3 rounded-2xl border border-cream-200 list-disc pl-6">
+          <!-- Steps injected by JS -->
+        </ul>
+      </div>
+
+      <button onclick="closeExerciseGuide()" class="w-full py-2.5 rounded-2xl bg-sage-500 hover:bg-sage-600 text-white font-bold text-sm shadow-sm transition">
+        Got It
+      </button>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL 5: FULLSCREEN MEMORY PHOTO LIGHTBOX  -->
+  <!-- ========================================== -->
+  <div id="photo-lightbox-modal" onclick="closePhotoLightbox()" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-xs flex items-center justify-center p-4">
+    <div onclick="event.stopPropagation()" class="relative max-w-md w-full bg-white rounded-3xl overflow-hidden shadow-2xl border-2 border-white">
+      <button onclick="closePhotoLightbox()" class="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-black/60 text-white flex items-center justify-center hover:bg-black transition">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <img id="lightbox-img" src="" alt="Memory Full View" class="w-full max-h-[75vh] object-contain bg-cream-100" />
+      <div class="p-3.5 bg-white flex items-center justify-between gap-2">
+        <p id="lightbox-caption" class="font-display font-bold text-sm text-sage-700 truncate"></p>
+        <span id="lightbox-week" class="px-2.5 py-0.5 rounded-full bg-peach-100 text-peach-600 text-xs font-bold shrink-0"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden Quick Photo Input for Instant Slide Photo Upload -->
+  <input type="file" id="quick-mem-photo-input" accept="image/*" onchange="handleQuickMemoryPhoto(event)" class="hidden" />
+
+  <!-- ========================================== -->
+  <!-- JAVASCRIPT APPLICATION LOGIC               -->
+  <!-- ========================================== -->
+  <script>
+    // Storage Key
+    const STORAGE_KEY = 'sapanas_journey_v1';
+
+    // Default Indian Pregnancy Weekly Meal Plan
+    const DEFAULT_DIET_PLAN = {
+      Monday: {
+        'Early Morning': '5 soaked almonds, 2 walnuts, 2 soaked figs (anjeer) + warm water',
+        'Breakfast': 'Vegetable Poha with peanuts, curry leaves & a squeeze of lemon + 1 cup curd',
+        'Mid-Morning': 'Fresh pomegranate bowl or 1 sweet orange',
+        'Lunch': '2 multigrain rotis, palak dal, jeera rice, cucumber-carrot kachumber salad',
+        'Evening Snack': 'Roasted makhana (fox nuts) tossed in a tsp of ghee + ginger tulsi tea',
+        'Dinner': 'Moong dal khichdi with mixed veggies, a spoon of pure ghee & roasted papad'
+      },
+      Tuesday: {
+        'Early Morning': '1 glass warm milk with a pinch of saffron (kesar) & soaked raisins',
+        'Breakfast': '2 Idlis with piping hot drumstick sambar & fresh coconut chutney',
+        'Mid-Morning': '1 banana or fresh tender coconut water',
+        'Lunch': '2 phulkas, paneer bhurji / matar paneer, chole dal & buttermilk (chaas)',
+        'Evening Snack': 'Steamed sweet corn chaat with chaat masala & coriander',
+        'Dinner': 'Lauki (bottle gourd) chana dal, 2 soft chapatis & warm vegetable soup'
+      },
+      Wednesday: {
+        'Early Morning': 'Soaked almonds & walnuts + 1 apple',
+        'Breakfast': 'Rava/Oats vegetable upma loaded with peas, carrots & beans',
+        'Mid-Morning': '1 bowl papaya (ripe) or seasonal guava with a pinch of black salt',
+        'Lunch': 'Rajma masala, steamed brown/white rice, bhindi fry & fresh curd',
+        'Evening Snack': 'Sprouted moong & chana salad with tomatoes and lemon',
+        'Dinner': '2 jowar/bajra bhakris or rotis, methi aloo sabzi & yellow dal tadka'
+      },
+      Thursday: {
+        'Early Morning': 'Warm water with lemon + 4 soaked almonds & 2 dates (khajoor)',
+        'Breakfast': '2 stuffed paneer or methi parathas with homemade white butter & curd',
+        'Mid-Morning': 'Fresh mosambi (sweet lime) juice or pear',
+        'Lunch': '2 rotis, mixed veg kurma, toor dal, beetroot salad',
+        'Evening Snack': '1 small bowl roasted chana & dry fruit trail mix',
+        'Dinner': 'Ragi dosa or uttapam with vegetable sambar & mint chutney'
+      },
+      Friday: {
+        'Early Morning': 'Soaked figs & walnuts + 1 cup warm saffron milk',
+        'Breakfast': 'Besan chilla (2) stuffed with grated paneer & spinach + green chutney',
+        'Mid-Morning': '1 bowl watermelon or muskmelon cubes',
+        'Lunch': '2 chapatis, baingan/kaddu sabzi, masoor dal, steamed rice & boondi raita',
+        'Evening Snack': 'Whole wheat toast with mashed avocado or peanut butter',
+        'Dinner': 'Palak paneer, 2 soft rotis & tomato-carrot shorba (soup)'
+      },
+      Saturday: {
+        'Early Morning': 'Soaked almonds, raisins & tender coconut water',
+        'Breakfast': 'Moong dal dosa (pesarattu) with ginger chutney & warm milk',
+        'Mid-Morning': '1 chikoo (sapota) or handful of berries/grapes',
+        'Lunch': 'Vegetable pulao with soy chunks/paneer, curd raita & papad',
+        'Evening Snack': 'Bhel made with puffed rice (murmura), peanuts, tomatoes & dates chutney',
+        'Dinner': '2 rotis, ridge gourd (turai) sabzi, moong dal & warm haldi doodh before bed'
+      },
+      Sunday: {
+        'Early Morning': '4 soaked almonds, 2 walnuts, 2 dates + warm water',
+        'Breakfast': 'Ragi porridge (nachni malt) or masala oats + 2 boiled eggs / paneer cubes',
+        'Mid-Morning': 'Fresh fruit platter (apple, pomegranate, orange)',
+        'Lunch': 'Special Sunday Thali: 2 rotis, dal makhani, matar mushroom/paneer, jeera rice & salad',
+        'Evening Snack': 'Baked sweet potato (shakarkandi) chaat with lemon',
+        'Dinner': 'Light vegetable dalia (broken wheat) khichdi with a tsp of ghee'
+      }
+    };
+
+    // Trimester-wise Safe Exercises
+    const EXERCISE_ROUTINES = {
+      1: [
+        {
+          id: 't1_1',
+          poseKey: 'walking',
+          name: 'Gentle 20–30 Min Morning Walk',
+          duration: '20–30 mins',
+          desc: 'Boosts circulation, eases early fatigue, and lifts mood in fresh air.',
+          steps: ['Wear cushioned, supportive walking shoes.', 'Keep shoulders relaxed and walk at a comfortable talking pace.', 'Carry a small water bottle and rest whenever needed.']
+        },
+        {
+          id: 't1_2',
+          poseKey: 'kegels',
+          name: 'Kegel (Pelvic Floor) Exercises',
+          duration: '3 sets of 10',
+          desc: 'Tighten pelvic floor muscles for 5 seconds, relax for 5 seconds.',
+          steps: ['Sit comfortably on a chair or yoga mat with a straight back.', 'Gently lift the pelvic floor muscles upward as if holding urine.', 'Hold for 5 seconds without holding your breath, then relax fully.']
+        },
+        {
+          id: 't1_3',
+          poseKey: 'breathing',
+          name: 'Anulom Vilom & Deep Belly Breathing',
+          duration: '5–10 mins',
+          desc: 'Calms nausea and nervous system through slow alternate-nostril breathing.',
+          steps: ['Sit cross-legged on a folded cushion for hip comfort.', 'Close right nostril gently, inhale slowly through the left for 4 counts.', 'Switch nostrils and exhale smoothly for 4–6 counts.']
+        },
+        {
+          id: 't1_4',
+          poseKey: 'mobility',
+          name: 'Neck, Shoulder & Ankle Rolls',
+          duration: '5 mins',
+          desc: 'Releases upper-body tension and improves blood flow to extremities.',
+          steps: ['Sit tall and roll shoulders backward in slow circles 8 times.', 'Gently tilt ear toward each shoulder without forcing.', 'Extend legs forward and rotate ankles clockwise and anti-clockwise.']
+        }
+      ],
+      2: [
+        {
+          id: 't2_1',
+          poseKey: 'walking',
+          name: 'Brisk Prenatal Walking',
+          duration: '30 mins',
+          desc: 'Maintain a comfortable conversational pace on flat ground.',
+          steps: ['Walk on even, well-lit paths during cool morning or evening hours.', 'Swing arms naturally and keep your gaze forward.', 'Slow down immediately if you feel warm or breathless.']
+        },
+        {
+          id: 't2_2',
+          poseKey: 'catcow',
+          name: 'Cat-Cow Stretch (Marjaryasana)',
+          duration: '8–10 reps',
+          desc: 'Relieves lower back pressure and improves spine flexibility gently.',
+          steps: ['Start on hands and knees with wrists under shoulders and knees under hips.', 'Inhale: gently drop belly slightly and lift chest forward (Cow).', 'Exhale: round upper back softly and tuck chin toward chest (Cat).']
+        },
+        {
+          id: 't2_3',
+          poseKey: 'butterfly',
+          name: 'Butterfly Stretch (Baddha Konasana)',
+          duration: '2–3 mins',
+          desc: 'Opens hips gently and relieves inner thigh tightness.',
+          steps: ['Sit tall with soles of your feet pressed together.', 'Place cushions under both knees for gentle support.', 'Hold ankles, lengthen your spine, and breathe deeply.']
+        },
+        {
+          id: 't2_4',
+          poseKey: 'pelvic_tilt',
+          name: 'Kegel & Standing Pelvic Tilts',
+          duration: '3 sets of 10',
+          desc: 'Strengthens core support as your baby bump grows.',
+          steps: ['Stand with your back resting lightly against a wall, knees soft.', 'Exhale and gently flatten your lower back toward the wall.', 'Inhale and release back to neutral posture.']
+        }
+      ],
+      3: [
+        {
+          id: 't3_1',
+          poseKey: 'walking',
+          name: 'Slow Leisurely Stroll',
+          duration: '15–20 mins',
+          desc: 'Gentle walking aids digestion and helps baby settle comfortably.',
+          steps: ['Take shorter, steady steps with supportive footwear.', 'Pause every 5–10 minutes to catch your breath.', 'Stay close to home or a comfortable bench.']
+        },
+        {
+          id: 't3_2',
+          poseKey: 'butterfly',
+          name: 'Supported Butterfly & Hip Circles',
+          duration: '5 mins',
+          desc: 'Eases pelvic heaviness and prepares hips smoothly for delivery.',
+          steps: ['Sit on a folded blanket with pillows supporting both thighs.', 'Keep spine upright and shoulders soft.', 'Sway torso gently side-to-side while breathing slowly.']
+        },
+        {
+          id: 't3_3',
+          poseKey: 'kegels',
+          name: 'Pelvic Floor Relaxation & Kegels',
+          duration: '3 sets of 8',
+          desc: 'Focus equally on full muscle release and gentle lift.',
+          steps: ['Inhale deeply and let belly and pelvic floor soften completely.', 'Exhale and engage pelvic floor gently for 4 seconds.', 'Spend extra time relaxing between each repetition.']
+        },
+        {
+          id: 't3_4',
+          poseKey: 'sidelying',
+          name: 'Side-Lying Relaxation & Deep Breathing',
+          duration: '10 mins',
+          desc: 'Rest on your left side with a pillow between knees; practice slow exhales.',
+          steps: ['Lie comfortably on your left side with head supported.', 'Place a soft pillow between your knees and under your bump.', 'Close eyes and take 10 slow, calming breaths.']
+        }
+      ]
+    };
+
+    // Detailed AI-Style Digital Portrait Illustrations of a Pregnant Woman Performing Each Pose
+    function getExerciseVisualHtml(poseKey, customPhoto = '') {
+      if (customPhoto) {
+        return `<img src="${customPhoto}" alt="Exercise Pose" class="w-full h-full object-cover" />`;
+      }
+
+      const defs = `
+        <defs>
+          <linearGradient id="bgWarm" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#FFE8DC"/>
+            <stop offset="55%" stop-color="#FFF9F2"/>
+            <stop offset="100%" stop-color="#E3EFE7"/>
+          </linearGradient>
+          <linearGradient id="skinTone" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#F6C3A5"/>
+            <stop offset="100%" stop-color="#E5A482"/>
+          </linearGradient>
+          <linearGradient id="hairGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#3B2820"/>
+            <stop offset="100%" stop-color="#1F1410"/>
+          </linearGradient>
+          <linearGradient id="topSage" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#7BA389"/>
+            <stop offset="100%" stop-color="#52755E"/>
+          </linearGradient>
+          <linearGradient id="topPeach" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#F49776"/>
+            <stop offset="100%" stop-color="#D96B48"/>
+          </linearGradient>
+          <linearGradient id="leggings" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#3D4F47"/>
+            <stop offset="100%" stop-color="#25332D"/>
+          </linearGradient>
+          <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#FFD6BA" stop-opacity="0.9"/>
+            <stop offset="100%" stop-color="#FFD6BA" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <rect width="240" height="180" fill="url(#bgWarm)"/>
+        <circle cx="195" cy="36" r="46" fill="url(#sunGlow)"/>
+        <!-- Soft botanical leaves & studio floor -->
+        <path d="M16 156 Q120 148 224 156" stroke="#C5D9CC" stroke-width="3" stroke-linecap="round" fill="none"/>
+        <path d="M22 152 C14 134, 24 118, 32 132 C34 116, 46 122, 38 142 Z" fill="#9BBBA6" opacity="0.55"/>
+        <path d="M214 152 C222 136, 212 120, 204 134 C202 120, 190 126, 198 144 Z" fill="#9BBBA6" opacity="0.55"/>
+      `;
+
+      const portraits = {
+        walking: `
+          <svg viewBox="0 0 240 180" class="w-full h-full">
+            ${defs}
+            <!-- Flowing Hair & Ponytail -->
+            <path d="M104 34 C86 38, 76 54, 84 68 C92 60, 98 50, 108 46 Z" fill="url(#hairGrad)"/>
+            <circle cx="116" cy="38" r="14" fill="url(#hairGrad)"/>
+            <!-- Face Profile -->
+            <circle cx="120" cy="40" r="12" fill="url(#skinTone)"/>
+            <path d="M124 38 Q126 37 128 38" stroke="#3B2820" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+            <path d="M125 44 Q128 46 130 44" stroke="#B85D43" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+            <circle cx="123" cy="42" r="2.2" fill="#E87A56" opacity="0.45"/>
+            <!-- Back Arm -->
+            <path d="M112 60 L96 82 L104 94" stroke="url(#skinTone)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <!-- Maternity Top & Baby Bump -->
+            <path d="M108 54 C104 72, 102 92, 106 108 L130 108 C142 96, 142 74, 126 56 Z" fill="url(#topPeach)"/>
+            <!-- Walking Legs -->
+            <path d="M112 106 L94 146 L84 148" stroke="url(#leggings)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <path d="M124 106 L142 146 L154 148" stroke="#2D3D36" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <!-- Sneakers -->
+            <path d="M78 148 Q86 143 96 148 L96 152 L78 152 Z" fill="#FFFFFF"/>
+            <path d="M140 148 Q150 143 160 148 L160 152 L140 152 Z" fill="#FFFFFF"/>
+            <!-- Front Arm cradling bump -->
+            <path d="M120 60 L132 78 L128 90" stroke="url(#skinTone)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          </svg>`,
+
+        kegels: `
+          <svg viewBox="0 0 240 180" class="w-full h-full">
+            ${defs}
+            <!-- Meditation Cushion -->
+            <ellipse cx="120" cy="146" rx="58" ry="11" fill="#F49776" opacity="0.75"/>
+            <!-- Hair & Bun -->
+            <circle cx="120" cy="24" r="8" fill="url(#hairGrad)"/>
+            <circle cx="120" cy="40" r="14.5" fill="url(#hairGrad)"/>
+            <!-- Serene Front-Facing Woman -->
+            <circle cx="120" cy="42" r="12.5" fill="url(#skinTone)"/>
+            <path d="M114 40 Q116 42 118 40 M122 40 Q124 42 126 40" stroke="#3B2820" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+            <path d="M117 47 Q120 49.5 123 47" stroke="#B85D43" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+            <circle cx="113" cy="44" r="2.3" fill="#E87A56" opacity="0.4"/>
+            <circle cx="127" cy="44" r="2.3" fill="#E87A56" opacity="0.4"/>
+            <!-- Cross-Legged Maternity Leggings -->
+            <path d="M104 114 C82 118, 72 134, 96 140 L144 140 C168 134, 158 118, 136 114 Z" fill="url(#leggings)"/>
+            <!-- Maternity Top & Bump -->
+            <path d="M104 58 C98 78, 98 102, 104 116 L136 116 C142 102, 142 78, 136 58 Z" fill="url(#topSage)"/>
+            <ellipse cx="120" cy="96" rx="15" ry="14" fill="#638B71"/>
+            <!-- Arms & Hands resting on Bump -->
+            <path d="M104 62 C92 78, 94 94, 112 98" stroke="url(#skinTone)" stroke-width="7.5" stroke-linecap="round" fill="none"/>
+            <path d="M136 62 C148 78, 146 94, 128 98" stroke="url(#skinTone)" stroke-width="7.5" stroke-linecap="round" fill="none"/>
+            <!-- Subtle Pelvic Lift Glow -->
+            <path d="M64 114 L64 98 M59 103 L64 98 L69 103" stroke="#E87A56" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <path d="M176 114 L176 98 M171 103 L176 98 L181 103" stroke="#E87A56" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          </svg>`,
+
+        breathing: `
+          <svg viewBox="0 0 240 180" class="w-full h-full">
+            ${defs}
+            <!-- Pranayama Breath Waves -->
+            <path d="M46 58 Q60 48 74 58 T102 58" stroke="#6B9078" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="0.7"/>
+            <path d="M142 46 Q156 36 170 46 T198 46" stroke="#E87A56" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="0.7"/>
+            <!-- Cushion -->
+            <ellipse cx="120" cy="146" rx="58" ry="11" fill="#C5D9CC"/>
+            <!-- Hair & Face -->
+            <circle cx="120" cy="24" r="8" fill="url(#hairGrad)"/>
+            <circle cx="120" cy="40" r="14.5" fill="url(#hairGrad)"/>
+            <circle cx="120" cy="42" r="12.5" fill="url(#skinTone)"/>
+            <path d="M114 40 Q116 42 118 40 M122 40 Q124 42 126 40" stroke="#3B2820" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+            <path d="M117 47 Q120 49 123 47" stroke="#B85D43" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+            <!-- Legs & Top -->
+            <path d="M104 114 C82 118, 72 134, 96 140 L144 140 C168 134, 158 118, 136 114 Z" fill="url(#leggings)"/>
+            <path d="M104 58 C98 78, 98 102, 104 116 L136 116 C142 102, 142 78, 136 58 Z" fill="url(#topPeach)"/>
+            <ellipse cx="120" cy="96" rx="15" ry="14" fill="#E37B58"/>
+            <!-- Right Hand in Vishnu Mudra at Nose, Left Hand on Belly -->
+            <path d="M136 62 L144 48 L125 43" stroke="url(#skinTone)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <path d="M104 62 C92 78, 96 94, 115 98" stroke="url(#skinTone)" stroke-width="7.5" stroke-linecap="round" fill="none"/>
+          </svg>`,
+
+        mobility: `
+          <svg viewBox="0 0 240 180" class="w-full h-full">
+            ${defs}
+            <!-- Shoulder Rotation Arcs -->
+            <path d="M84 44 A 15 15 0 1 1 78 62" stroke="#E87A56" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+            <path d="M156 44 A 15 15 0 1 0 162 62" stroke="#E87A56" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+            <!-- Hair & Face -->
+            <circle cx="120" cy="24" r="8" fill="url(#hairGrad)"/>
+            <circle cx="120" cy="40" r="14.5" fill="url(#hairGrad)"/>
+            <circle cx="120" cy="42" r="12.5" fill="url(#skinTone)"/>
+            <path d="M114 40 Q116 38 118 40 M122 40 Q124 38 126 40" stroke="#3B2820" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+            <path d="M117 47 Q120 50 123 47" stroke="#B85D43" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+            <!-- Seated Base -->
+            <path d="M104 114 C82 118, 72 134, 96 140 L144 140 C168 134, 158 118, 136 114 Z" fill="url(#leggings)"/>
+            <path d="M104 58 C98 78, 98 102, 104 116 L136 116 C142 102, 142 78, 136 58 Z" fill="url(#topSage)"/>
+            <ellipse cx="120" cy="96" rx="15" ry="14" fill="#638B71"/>
+            <!-- Fingers resting on shoulders for gentle shoulder circles -->
+            <path d="M104 62 L86 74 L102 60" stroke="url(#skinTone)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <path d="M136 62 L154 74 L138 60" stroke="url(#skinTone)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          </svg>`,
+
+        catcow: `
+          <svg viewBox="0 0 240 180" class="w-full h-full">
+            ${defs}
+            <!-- Yoga Mat -->
+            <rect x="38" y="144" width="164" height="8" rx="4" fill="#6B9078"/>
+            <!-- Flowing Hair & Side Profile -->
+            <path d="M150 56 C142 46, 132 54, 136 68 Z" fill="url(#hairGrad)"/>
+            <circle cx="160" cy="64" r="12.5" fill="url(#hairGrad)"/>
+            <circle cx="163" cy="66" r="11" fill="url(#skinTone)"/>
+            <path d="M167 64 Q169 65 171 64" stroke="#3B2820" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+            <path d="M167 70 Q170 72 172 70" stroke="#B85D43" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+            <!-- Tabletop Torso & Gentle Baby Bump -->
+            <path d="M84 88 Q118 72 150 80 L146 98 Q118 114 84 98 Z" fill="url(#topPeach)"/>
+            <!-- Supporting Arms -->
+            <path d="M148 86 L152 142" stroke="url(#skinTone)" stroke-width="8" stroke-linecap="round"/>
+            <path d="M139 88 L143 142" stroke="#E09E7C" stroke-width="7.5" stroke-linecap="round"/>
+            <!-- Kneeling Legs -->
+            <path d="M88 94 L86 142 L56 142" stroke="url(#leggings)" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <!-- Spine Breath Wave -->
+            <path d="M98 58 Q118 46 138 58" stroke="#6B9078" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+          </svg>`,
+
+        butterfly: `
+          <svg viewBox="0 0 240 180" class="w-full h-full">
+            ${defs}
+            <!-- Supportive Cushions under Knees -->
+            <ellipse cx="74" cy="142" rx="22" ry="9" fill="#FFCCB3"/>
+            <ellipse cx="166" cy="142" rx="22" ry="9" fill="#FFCCB3"/>
+            <!-- Hair & Serene Face -->
+            <circle cx="120" cy="22" r="8" fill="url(#hairGrad)"/>
+            <circle cx="120" cy="38" r="14.5" fill="url(#hairGrad)"/>
+            <circle cx="120" cy="40" r="12.5" fill="url(#skinTone)"/>
+            <path d="M114 38 Q116 40 118 38 M122 38 Q124 40 126 38" stroke="#3B2820" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+            <path d="M117 45 Q120 48 123 45" stroke="#B85D43" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+            <!-- Diamond Butterfly Legs -->
+            <path d="M108 112 L72 128 L120 142" stroke="url(#leggings)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <path d="M132 112 L168 128 L120 142" stroke="#2D3D36" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <!-- Maternity Top & Bump -->
+            <path d="M104 56 C98 76, 98 100, 104 114 L136 114 C142 100, 142 76, 136 56 Z" fill="url(#topSage)"/>
+            <ellipse cx="120" cy="94" rx="15" ry="14" fill="#638B71"/>
+            <!-- Arms holding ankles -->
+            <path d="M104 60 L96 106 L116 138" stroke="url(#skinTone)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <path d="M136 60 L144 106 L124 138" stroke="url(#skinTone)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          </svg>`,
+
+        pelvic_tilt: `
+          <svg viewBox="0 0 240 180" class="w-full h-full">
+            ${defs}
+            <!-- Wall Support -->
+            <line x1="88" y1="18" x2="88" y2="152" stroke="#C5D9CC" stroke-width="6" stroke-linecap="round"/>
+            <!-- Hair & Profile Face -->
+            <circle cx="104" cy="34" r="13.5" fill="url(#hairGrad)"/>
+            <circle cx="107" cy="36" r="11.5" fill="url(#skinTone)"/>
+            <path d="M111 34 Q113 33 115 34" stroke="#3B2820" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+            <path d="M112 40 Q115 42 117 40" stroke="#B85D43" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+            <!-- Torso against Wall & Bump -->
+            <path d="M96 50 L96 104 L116 104 C132 94, 132 68, 114 52 Z" fill="url(#topPeach)"/>
+            <!-- Soft Bent Knees -->
+            <path d="M104 104 L124 126 L120 150" stroke="url(#leggings)" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <path d="M118 150 L132 150" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+            <!-- Hand resting gently on bump -->
+            <path d="M106 58 L120 78 L114 90" stroke="url(#skinTone)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <!-- Gentle Pelvic Tilt Arrow -->
+            <path d="M148 86 C158 94, 158 106, 148 114" stroke="#6B9078" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+          </svg>`,
+
+        sidelying: `
+          <svg viewBox="0 0 240 180" class="w-full h-full">
+            ${defs}
+            <!-- Cozy Floor Mat -->
+            <rect x="28" y="142" width="184" height="9" rx="4.5" fill="#6B9078"/>
+            <!-- Head Pillow -->
+            <ellipse cx="56" cy="132" rx="24" ry="10" fill="#FFCCB3"/>
+            <!-- Resting Hair & Peaceful Face -->
+            <circle cx="56" cy="116" r="14" fill="url(#hairGrad)"/>
+            <circle cx="58" cy="118" r="11.5" fill="url(#skinTone)"/>
+            <path d="M55 117 Q58 119 61 117" stroke="#3B2820" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+            <path d="M56 123 Q59 125 62 123" stroke="#B85D43" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+            <!-- Reclining Torso & Bump -->
+            <path d="M72 114 C96 106, 118 106, 134 116 L132 136 L72 134 Z" fill="url(#topSage)"/>
+            <ellipse cx="106" cy="114" rx="16" ry="13" fill="#638B71"/>
+            <!-- Bent Legs with Knee Pillow -->
+            <path d="M132 128 L164 132 L188 140" stroke="#2D3D36" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <ellipse cx="162" cy="124" rx="16" ry="7" fill="#FFCCB3"/>
+            <path d="M132 120 L164 114 L190 134" stroke="url(#leggings)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <!-- Arm resting comfortably -->
+            <path d="M84 118 L104 126 L118 122" stroke="url(#skinTone)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <!-- Calm Zzz -->
+            <text x="72" y="88" fill="#E87A56" font-size="14" font-weight="bold" font-family="Quicksand, sans-serif">z</text>
+            <text x="84" y="76" fill="#6B9078" font-size="18" font-weight="bold" font-family="Quicksand, sans-serif">Z</text>
+          </svg>`
+      };
+      return portraits[poseKey] || portraits.walking;
+    }
+
+    let activeExerciseModalContext = { trimNum: 2, exId: '' };
+
+    function openExerciseGuide(trimNum, exId) {
+      const routine = (EXERCISE_ROUTINES[trimNum] || []).find(item => item.id === exId);
+      if (!routine) return;
+
+      activeExerciseModalContext = { trimNum, exId };
+      const customPhoto = (appState.customExercisePhotos || {})[exId] || '';
+
+      document.getElementById('ex-guide-duration').textContent = routine.duration;
+      document.getElementById('ex-guide-title').textContent = routine.name;
+      document.getElementById('ex-guide-illustration').innerHTML = getExerciseVisualHtml(routine.poseKey, customPhoto);
+      document.getElementById('ex-guide-desc').textContent = routine.desc;
+
+      const resetBtn = document.getElementById('ex-reset-photo-btn');
+      if (customPhoto) {
+        resetBtn.classList.remove('hidden');
+      } else {
+        resetBtn.classList.add('hidden');
+      }
+
+      const stepsUl = document.getElementById('ex-guide-steps');
+      stepsUl.innerHTML = (routine.steps || [])
+        .map(step => `<li>${escapeHtml(step)}</li>`)
+        .join('');
+
+      document.getElementById('exercise-guide-modal').classList.remove('hidden');
+    }
+
+    function handleExerciseCustomPhoto(event) {
+      const file = event.target.files[0];
+      if (!file || !activeExerciseModalContext.exId) return;
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const img = new Image();
+        img.onload = function () {
+          const canvas = document.createElement('canvas');
+          const MAX_WIDTH = 640;
+          const scale = Math.min(1, MAX_WIDTH / img.width);
+          canvas.width = img.width * scale;
+          canvas.height = img.height * scale;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          const compressed = canvas.toDataURL('image/jpeg', 0.78);
+
+          if (!appState.customExercisePhotos) appState.customExercisePhotos = {};
+          appState.customExercisePhotos[activeExerciseModalContext.exId] = compressed;
+          saveState('Custom exercise photo saved!');
+          openExerciseGuide(activeExerciseModalContext.trimNum, activeExerciseModalContext.exId);
+          renderExerciseTab();
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function resetExerciseCustomPhoto() {
+      if (!activeExerciseModalContext.exId || !appState.customExercisePhotos) return;
+      delete appState.customExercisePhotos[activeExerciseModalContext.exId];
+      saveState('Restored default illustration');
+      openExerciseGuide(activeExerciseModalContext.trimNum, activeExerciseModalContext.exId);
+      renderExerciseTab();
+    }
+
+    function closeExerciseGuide() {
+      document.getElementById('exercise-guide-modal').classList.add('hidden');
+    }
+
+    // Baby Size Milestones by Week
+    const BABY_SIZES = {
+      4: 'poppy seed 🌱', 5: 'sesame seed ✨', 6: 'sweet pea 🫛', 7: 'blueberry 🫐',
+      8: 'raspberry 🍇', 9: 'cherry 🍒', 10: 'strawberry 🍓', 11: 'fig 🫒',
+      12: 'lime 🍋', 13: 'peach 🍑', 14: 'lemon 🍋', 15: 'apple 🍎',
+      16: 'avocado 🥑', 17: 'pear 🍐', 18: 'sweet potato 🍠', 19: 'mango 🥭',
+      20: 'banana 🍌', 21: 'carrot 🥕', 22: 'papaya 🍈', 23: 'grapefruit 🍊',
+      24: 'ear of corn 🌽', 25: 'cauliflower 🥦', 26: 'lettuce head 🥬', 27: 'cucumber 🥒',
+      28: 'eggplant 🍆', 29: 'butternut squash 🎃', 30: 'cabbage 🥬', 31: 'coconut 🥥',
+      32: 'jicama 🥔', 33: 'pineapple 🍍', 34: 'cantaloupe 🍈', 35: 'honeydew melon 🍈',
+      36: 'romaine lettuce 🥬', 37: 'winter melon 🍉', 38: 'pumpkin 🎃', 39: 'watermelon 🍉',
+      40: 'sweet watermelon 🍉'
+    };
+
+    // Default Initial Application State
+    function getDefaultState() {
+      const todayStr = getTodayDateStr();
+      return {
+        palette: 'rose',
+        currentWeek: 18,
+        dueDate: '',
+        activeDietDay: getCurrentDayName(),
+        activeExerciseTrimester: 2,
+        cravingsNotes: '• Fresh coconut water every morning\n• Pomegranates, figs & soaked almonds\n• Homemade mango shrikhand treat on Sunday!',
+        dietPlan: JSON.parse(JSON.stringify(DEFAULT_DIET_PLAN)),
+        dailyLogs: {
+          [todayStr]: {
+            water: 4,
+            checklist: {
+              vitamins: true,
+              iron_calcium: false,
+              walk: false,
+              kegels: false
+            },
+            mood: 'Happy',
+            note: 'Feeling energetic today and enjoying the sunshine!'
+          }
+        },
+        exerciseChecks: {
+          [todayStr]: {}
+        },
+        customExercisePhotos: {},
+        memories: [
+          {
+            id: 'mem_sample_1',
+            title: 'Two Pink Lines — The Best News Ever!',
+            week: 5,
+            date: '2026-09-04',
+            photo: '',
+            stickers: ['got_news', 'month_1'],
+            theme: 'peach',
+            note: 'The moment we saw the positive test, our hearts were overflowing with joy and gratitude. Our greatest adventure as parents officially began today!'
+          },
+          {
+            id: 'mem_sample_2',
+            title: 'First Heartbeat & 2nd Month Milestone',
+            week: 8,
+            date: '2026-09-28',
+            photo: '',
+            stickers: ['month_2', 'first_scan'],
+            theme: 'sage',
+            note: 'Hearing that tiny, rapid heartbeat during our scan brought tears to both our eyes. Everything looked healthy and strong!'
+          },
+          {
+            id: 'mem_sample_3',
+            title: 'Completing the 3rd Month!',
+            week: 12,
+            date: '2026-10-26',
+            photo: '',
+            stickers: ['month_3', 'bump_growing', 'craving_time'],
+            theme: 'amber',
+            note: 'First trimester milestone unlocked! Morning queasiness is fading, energy is returning, and Sapana is enjoying fresh pomegranates and coconut water.'
+          }
+        ]
+      };
+    }
+
+    // Global State
+    let appState = loadState();
+    let editingMealContext = { day: '', slot: '' };
+    let tempMemoryPhotoBase64 = '';
+    let tempSelectedStickers = [];
+    let activeStickerCategory = 'all';
+    let currentMemorySlideIdx = 0;
+    let memoryViewMode = 'slide'; // 'slide' | 'list'
+    let touchStartX = 0;
+    let touchEndX = 0;
+    let quickPhotoMemoryId = '';
+
+    function getTodayDateStr() {
+      const now = new Date();
+      const offset = now.getTimezoneOffset();
+      const local = new Date(now.getTime() - offset * 60000);
+      return local.toISOString().split('T')[0];
+    }
+
+    function getCurrentDayName() {
+      const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+      return days[new Date().getDay()];
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return getDefaultState();
+        const parsed = JSON.parse(raw);
+        return { ...getDefaultState(), ...parsed };
+      } catch (e) {
+        console.error('Failed to load state:', e);
+        return getDefaultState();
+      }
+    }
+
+    function saveState(showToastMsg = '') {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        if (showToastMsg) showToast(showToastMsg);
+      } catch (e) {
+        console.error('Failed to save state:', e);
+        showToast('Storage full! Try using smaller photos.');
+      }
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      const text = document.getElementById('toast-message');
+      text.textContent = msg;
+      box.classList.remove('opacity-0', '-translate-y-2');
+      box.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(window._toastTimeout);
+      window._toastTimeout = setTimeout(() => {
+        box.classList.remove('opacity-100', 'translate-y-0');
+        box.classList.add('opacity-0', '-translate-y-2');
+      }, 2400);
+    }
+
+    function setAppPalette(palName, notify = true) {
+      const valid = ['rose', 'lavender', 'peach'].includes(palName) ? palName : 'rose';
+      document.documentElement.setAttribute('data-palette', valid);
+      appState.palette = valid;
+
+      document.querySelectorAll('.pal-dot').forEach(dot => {
+        if (dot.dataset.pal === valid) {
+          dot.classList.remove('opacity-65');
+          dot.classList.add('ring-2', 'ring-offset-1', 'ring-sage-600', 'scale-110');
+        } else {
+          dot.classList.add('opacity-65');
+          dot.classList.remove('ring-2', 'ring-offset-1', 'ring-sage-600', 'scale-110');
+        }
+      });
+
+      const metaColors = { rose: '#E0627D', lavender: '#8B60D6', peach: '#E87A56' };
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+      if (metaTheme) metaTheme.setAttribute('content', metaColors[valid]);
+
+      if (notify) {
+        const names = { rose: 'Blush Rose & Eucalyptus', lavender: 'Lavender Calm', peach: 'Warm Peach & Sage' };
+        saveState(`Theme: ${names[valid]} ✨`);
+      }
+    }
+
+    // ==========================================
+    // NAVIGATION & HEADER TIMELINE LOGIC
+    // ==========================================
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-section').forEach(sec => sec.classList.add('hidden'));
+      const activeSec = document.getElementById(`tab-${tabName}`);
+      if (activeSec) activeSec.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        if (btn.dataset.tab === tabName) {
+          btn.classList.remove('text-sage-600');
+          btn.classList.add('bg-peach-100', 'text-peach-600');
+        } else {
+          btn.classList.remove('bg-peach-100', 'text-peach-600');
+          btn.classList.add('text-sage-600');
+        }
+      });
+
+      if (tabName === 'memories') renderMemoriesTab();
+      if (tabName === 'diet') renderDietTab();
+      if (tabName === 'exercise') renderExerciseTab();
+      if (tabName === 'today') renderTodayTab();
+    }
+
+    function getTrimesterInfo(week) {
+      if (week <= 13) return { num: 1, label: '1st Trimester' };
+      if (week <= 27) return { num: 2, label: '2nd Trimester' };
+      return { num: 3, label: '3rd Trimester' };
+    }
+
+    function renderWeekHeaderAndCard() {
+      const week = Math.min(42, Math.max(1, parseInt(appState.currentWeek) || 18));
+      const trim = getTrimesterInfo(week);
+      const pct = Math.min(100, Math.round((week / 40) * 100));
+      const remaining = Math.max(0, 40 - week);
+
+      document.getElementById('header-week-badge').textContent = `Week ${week} • ${trim.label}`;
+      document.getElementById('today-week-title').textContent = `Week ${week} of 40`;
+      document.getElementById('week-progress-bar').style.width = `${pct}%`;
+      document.getElementById('trimester-label').textContent = trim.label;
+      document.getElementById('weeks-remaining-label').textContent =
+        remaining === 0 ? 'Due date week! 🎉' : `${remaining} weeks to go`;
+
+      const closestWeek = Object.keys(BABY_SIZES)
+        .map(Number)
+        .reduce((prev, curr) => (Math.abs(curr - week) < Math.abs(prev - week) ? curr : prev), 18);
+      document.getElementById('today-baby-size').textContent =
+        `Baby is about the size of a ${BABY_SIZES[closestWeek]}`;
+    }
+
+    function openWeekModal() {
+      document.getElementById('input-current-week').value = appState.currentWeek;
+      document.getElementById('input-due-date').value = appState.dueDate || '';
+      document.getElementById('week-modal').classList.remove('hidden');
+    }
+
+    function closeWeekModal() {
+      document.getElementById('week-modal').classList.add('hidden');
+    }
+
+    function calculateWeekFromDueDate() {
+      const eddStr = document.getElementById('input-due-date').value;
+      if (!eddStr) return;
+      const edd = new Date(eddStr + 'T00:00:00');
+      const today = new Date();
+      const diffDays = Math.round((edd - today) / (1000 * 60 * 60 * 24));
+      const weeksPregnant = Math.min(42, Math.max(1, Math.round(40 - diffDays / 7)));
+      document.getElementById('input-current-week').value = weeksPregnant;
+    }
+
+    function saveWeekSettings() {
+      const newWeek = parseInt(document.getElementById('input-current-week').value);
+      const newEdd = document.getElementById('input-due-date').value;
+      if (newWeek >= 1 && newWeek <= 42) {
+        appState.currentWeek = newWeek;
+        appState.activeExerciseTrimester = getTrimesterInfo(newWeek).num;
+      }
+      appState.dueDate = newEdd;
+      saveState('Timeline updated!');
+      renderWeekHeaderAndCard();
+      renderExerciseTab();
+      closeWeekModal();
+    }
+
+    // ==========================================
+    // TAB 1: TODAY'S WELLNESS & MOOD LOGS
+    // ==========================================
+    const DAILY_CHECK_ITEMS = [
+      { id: 'vitamins', label: 'Prenatal Vitamins & Folic Acid', sub: 'Morning supplement after breakfast', icon: 'fa-pills' },
+      { id: 'iron_calcium', label: 'Iron & Calcium Tablets', sub: 'Take 2 hours apart for best absorption', icon: 'fa-capsules' },
+      { id: 'walk', label: '30-Min Gentle Walk / Movement', sub: 'Fresh air & light circulation', icon: 'fa-person-walking' },
+      { id: 'kegels', label: 'Pelvic Floor & Deep Breathing', sub: '5 minutes of calm relaxation', icon: 'fa-spa' }
+    ];
+
+    function ensureDailyLog(dateStr) {
+      if (!appState.dailyLogs[dateStr]) {
+        appState.dailyLogs[dateStr] = {
+          water: 0,
+          checklist: { vitamins: false, iron_calcium: false, walk: false, kegels: false },
+          mood: '',
+          note: ''
+        };
+      }
+      return appState.dailyLogs[dateStr];
+    }
+
+    function renderTodayTab() {
+      const todayStr = getTodayDateStr();
+      const log = ensureDailyLog(todayStr);
+
+      document.getElementById('today-date-label').textContent = new Date().toLocaleDateString('en-US', {
+        weekday: 'long',
+        month: 'short',
+        day: 'numeric'
+      });
+
+      document.getElementById('water-count').textContent = log.water || 0;
+
+      const container = document.getElementById('daily-checklist-container');
+      container.innerHTML = '';
+      let doneCount = 0;
+
+      DAILY_CHECK_ITEMS.forEach(item => {
+        const checked = !!log.checklist[item.id];
+        if (checked) doneCount++;
+
+        const row = document.createElement('button');
+        row.type = 'button';
+        row.onclick = () => toggleDailyCheck(item.id);
+        row.className = `w-full text-left p-3.5 rounded-2xl border transition flex items-center justify-between gap-3 ${
+          checked
+            ? 'bg-sage-50 border-sage-200 text-sage-700'
+            : 'bg-cream-50/70 border-cream-200 hover:bg-peach-50/50 text-sage-700'
+        }`;
+        row.innerHTML = `
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl flex items-center justify-center ${
+              checked ? 'bg-sage-500 text-white' : 'bg-white text-peach-500 border border-cream-200'
+            }">
+              <i class="fa-solid ${item.icon} text-sm"></i>
+            </div>
+            <div>
+              <p class="font-semibold text-sm ${checked ? 'line-through opacity-75' : ''}">${item.label}</p>
+              <p class="text-[11px] text-sage-600">${item.sub}</p>
+            </div>
+          </div>
+          <div class="w-6 h-6 rounded-lg flex items-center justify-center border ${
+            checked ? 'bg-sage-500 border-sage-500 text-white' : 'bg-white border-sage-200'
+          }">
+            ${checked ? '<i class="fa-solid fa-check text-xs"></i>' : ''}
+          </div>
+        `;
+        container.appendChild(row);
+      });
+
+      document.getElementById('checklist-progress-text').textContent = `${doneCount}/${DAILY_CHECK_ITEMS.length} Done`;
+
+      // Mood Date Picker
+      const picker = document.getElementById('mood-date-picker');
+      if (!picker.value) picker.value = todayStr;
+      loadMoodForDate();
+    }
+
+    function updateWater(delta) {
+      const todayStr = getTodayDateStr();
+      const log = ensureDailyLog(todayStr);
+      log.water = Math.max(0, Math.min(16, (log.water || 0) + delta));
+      saveState();
+      document.getElementById('water-count').textContent = log.water;
+      if (log.water === 8 && delta > 0) showToast('8 glasses reached! Great hydration 💧');
+    }
+
+    function toggleDailyCheck(itemId) {
+      const todayStr = getTodayDateStr();
+      const log = ensureDailyLog(todayStr);
+      log.checklist[itemId] = !log.checklist[itemId];
+      saveState();
+      renderTodayTab();
+    }
+
+    let selectedMoodTemp = '';
+
+    function loadMoodForDate() {
+      const dateStr = document.getElementById('mood-date-picker').value || getTodayDateStr();
+      const log = ensureDailyLog(dateStr);
+      selectedMoodTemp = log.mood || '';
+      document.getElementById('symptom-note-input').value = log.note || '';
+      highlightMoodButtons(selectedMoodTemp);
+    }
+
+    function selectMood(mood) {
+      selectedMoodTemp = mood;
+      highlightMoodButtons(mood);
+    }
+
+    function highlightMoodButtons(activeMood) {
+      document.querySelectorAll('.mood-btn').forEach(btn => {
+        if (btn.dataset.mood === activeMood) {
+          btn.classList.remove('border-cream-200', 'bg-cream-50');
+          btn.classList.add('border-peach-500', 'bg-peach-100', 'scale-105', 'shadow-xs');
+        } else {
+          btn.classList.add('border-cream-200', 'bg-cream-50');
+          btn.classList.remove('border-peach-500', 'bg-peach-100', 'scale-105', 'shadow-xs');
+        }
+      });
+    }
+
+    function saveDailyMoodLog() {
+      const dateStr = document.getElementById('mood-date-picker').value || getTodayDateStr();
+      const log = ensureDailyLog(dateStr);
+      log.mood = selectedMoodTemp;
+      log.note = document.getElementById('symptom-note-input').value.trim();
+      saveState('Daily log saved! 💛');
+    }
+
+    // ==========================================
+    // TAB 2: DIET PLAN (WEEKLY INDIAN NUTRITION)
+    // ==========================================
+    const DAYS_ORDER = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+    const MEAL_ICONS = {
+      'Early Morning': 'fa-sun',
+      'Breakfast': 'fa-mug-hot',
+      'Mid-Morning': 'fa-apple-whole',
+      'Lunch': 'fa-bowl-rice',
+      'Evening Snack': 'fa-cookie-bite',
+      'Dinner': 'fa-moon'
+    };
+
+    function renderDietTab() {
+      const dayTabs = document.getElementById('diet-day-tabs');
+      dayTabs.innerHTML = '';
+
+      DAYS_ORDER.forEach(day => {
+        const isActive = appState.activeDietDay === day;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = day.slice(0, 3);
+        btn.onclick = () => {
+          appState.activeDietDay = day;
+          saveState();
+          renderDietTab();
+        };
+        btn.className = `px-4 py-2 rounded-2xl text-xs font-bold shrink-0 transition ${
+          isActive
+            ? 'bg-peach-500 text-white shadow-sm'
+            : 'bg-white text-sage-700 border border-cream-200 hover:bg-peach-50'
+        }`;
+        dayTabs.appendChild(btn);
+      });
+
+      const mealsContainer = document.getElementById('diet-meals-container');
+      mealsContainer.innerHTML = '';
+      const activeDay = appState.activeDietDay || 'Monday';
+      const dayMeals = appState.dietPlan[activeDay] || DEFAULT_DIET_PLAN[activeDay];
+
+      Object.entries(dayMeals).forEach(([slot, dish]) => {
+        const card = document.createElement('div');
+        card.className = 'rounded-2xl bg-white p-4 border border-sage-100 shadow-2xs flex items-start justify-between gap-3';
+        card.innerHTML = `
+          <div class="flex items-start gap-3">
+            <div class="w-9 h-9 rounded-xl bg-sage-50 text-sage-600 flex items-center justify-center shrink-0 mt-0.5">
+              <i class="fa-solid ${MEAL_ICONS[slot] || 'fa-utensils'} text-sm"></i>
+            </div>
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-peach-600">${slot}</span>
+              <p class="text-sm text-sage-700 font-medium mt-0.5 leading-snug">${escapeHtml(dish)}</p>
+            </div>
+          </div>
+          <button onclick="openMealModal('${activeDay}', '${slot}')" class="p-2 rounded-xl bg-cream-100 hover:bg-peach-100 text-sage-700 hover:text-peach-600 transition shrink-0" title="Edit Meal">
+            <i class="fa-solid fa-pen text-xs"></i>
+          </button>
+        `;
+        mealsContainer.appendChild(card);
+      });
+
+      document.getElementById('cravings-notes-box').value = appState.cravingsNotes || '';
+    }
+
+    function openMealModal(day, slot) {
+      editingMealContext = { day, slot };
+      document.getElementById('meal-modal-subtitle').textContent = `${day} • ${slot}`;
+      document.getElementById('meal-edit-input').value = appState.dietPlan[day][slot] || '';
+      document.getElementById('meal-modal').classList.remove('hidden');
+    }
+
+    function closeMealModal() {
+      document.getElementById('meal-modal').classList.add('hidden');
+    }
+
+    function saveEditedMeal() {
+      const { day, slot } = editingMealContext;
+      const val = document.getElementById('meal-edit-input').value.trim();
+      if (day && slot && val) {
+        appState.dietPlan[day][slot] = val;
+        saveState('Meal updated!');
+        renderDietTab();
+      }
+      closeMealModal();
+    }
+
+    function saveCravingsNotes() {
+      appState.cravingsNotes = document.getElementById('cravings-notes-box').value;
+      saveState();
+    }
+
+    function resetDefaultDiet() {
+      appState.dietPlan = JSON.parse(JSON.stringify(DEFAULT_DIET_PLAN));
+      saveState('Diet plan reset to default!');
+      renderDietTab();
+    }
+
+    // ==========================================
+    // TAB 3: EXERCISE & COUNTDOWN TIMER
+    // ==========================================
+    let timerSecondsLeft = 15 * 60;
+    let timerInterval = null;
+    let isTimerRunning = false;
+
+    function updateTimerUI() {
+      const mins = Math.floor(timerSecondsLeft / 60);
+      const secs = timerSecondsLeft % 60;
+      document.getElementById('timer-display').textContent =
+        `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+
+      const btn = document.getElementById('timer-start-btn');
+      if (isTimerRunning) {
+        btn.innerHTML = '<i class="fa-solid fa-pause"></i> <span>Pause</span>';
+      } else {
+        btn.innerHTML = '<i class="fa-solid fa-play"></i> <span>Start</span>';
+      }
+    }
+
+    function setTimerPreset(minutes) {
+      clearInterval(timerInterval);
+      isTimerRunning = false;
+      timerSecondsLeft = minutes * 60;
+      document.getElementById('timer-status-text').textContent = `${minutes}-minute gentle session ready`;
+      updateTimerUI();
+    }
+
+    function toggleTimer() {
+      if (isTimerRunning) {
+        clearInterval(timerInterval);
+        isTimerRunning = false;
+        document.getElementById('timer-status-text').textContent = 'Paused — take a sip of water';
+        updateTimerUI();
+        return;
+      }
+
+      isTimerRunning = true;
+      document.getElementById('timer-status-text').textContent = 'Breathe slowly & move gently...';
+      updateTimerUI();
+
+      timerInterval = setInterval(() => {
+        if (timerSecondsLeft > 0) {
+          timerSecondsLeft--;
+          updateTimerUI();
+        } else {
+          clearInterval(timerInterval);
+          isTimerRunning = false;
+          document.getElementById('timer-status-text').textContent = 'Session complete! Great job Sapana 🎉';
+          showToast('Workout session complete! 🎉');
+          updateTimerUI();
+        }
+      }, 1000);
+    }
+
+    function resetTimer() {
+      setTimerPreset(15);
+    }
+
+    function selectExerciseTrimester(trimNum) {
+      appState.activeExerciseTrimester = trimNum;
+      saveState();
+      renderExerciseTab();
+    }
+
+    function renderExerciseTab() {
+      const activeTrim = appState.activeExerciseTrimester || 2;
+      [1, 2, 3].forEach(num => {
+        const tab = document.getElementById(`trim-tab-${num}`);
+        if (num === activeTrim) {
+          tab.classList.add('bg-white', 'text-sage-700', 'shadow-xs');
+          tab.classList.remove('text-sage-600');
+        } else {
+          tab.classList.remove('bg-white', 'text-sage-700', 'shadow-xs');
+          tab.classList.add('text-sage-600');
+        }
+      });
+
+      const list = document.getElementById('exercise-list-container');
+      list.innerHTML = '';
+      const todayStr = getTodayDateStr();
+      if (!appState.exerciseChecks[todayStr]) appState.exerciseChecks[todayStr] = {};
+      const checks = appState.exerciseChecks[todayStr];
+
+      (EXERCISE_ROUTINES[activeTrim] || []).forEach(ex => {
+        const done = !!checks[ex.id];
+        const customPhoto = (appState.customExercisePhotos || {})[ex.id] || '';
+        const card = document.createElement('div');
+        card.className = `rounded-3xl p-4 border transition space-y-3 ${
+          done
+            ? 'bg-sage-50 border-sage-200'
+            : 'bg-white border-cream-200 hover:border-peach-200 shadow-2xs'
+        }`;
+        card.innerHTML = `
+          <div class="flex items-start gap-3">
+            <!-- Visual Exercise Woman Portrait Thumbnail -->
+            <button type="button" onclick="openExerciseGuide(${activeTrim}, '${ex.id}')" class="w-24 h-20 rounded-2xl bg-peach-50 border border-peach-100 shrink-0 relative group overflow-hidden shadow-2xs" title="View Pose Guide">
+              ${getExerciseVisualHtml(ex.poseKey, customPhoto)}
+              <span class="absolute bottom-1 right-1 w-5 h-5 rounded-full bg-white/90 text-peach-600 text-[10px] flex items-center justify-center shadow-2xs">
+                <i class="fa-solid fa-expand"></i>
+              </span>
+            </button>
+
+            <div class="flex-1 min-w-0">
+              <div class="flex items-start justify-between gap-2">
+                <h4 class="font-bold text-sm text-sage-700 leading-snug ${done ? 'line-through opacity-75' : ''}">${escapeHtml(ex.name)}</h4>
+                <button type="button" onclick="toggleExerciseDone('${ex.id}')" aria-label="Mark Done" class="w-7 h-7 rounded-xl flex items-center justify-center shrink-0 transition ${
+                  done ? 'bg-sage-500 text-white shadow-2xs' : 'bg-cream-100 border border-sage-200 hover:bg-peach-50'
+                }">
+                  ${done ? '<i class="fa-solid fa-check text-xs"></i>' : ''}
+                </button>
+              </div>
+              <span class="inline-block mt-1 px-2.5 py-0.5 rounded-full bg-peach-100 text-peach-600 text-[11px] font-bold">${escapeHtml(ex.duration)}</span>
+              <p class="text-xs text-sage-600 mt-1.5 leading-relaxed">${escapeHtml(ex.desc)}</p>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between pt-2 border-t border-cream-200/80">
+            <button type="button" onclick="openExerciseGuide(${activeTrim}, '${ex.id}')" class="text-xs font-bold text-peach-600 hover:text-peach-500 flex items-center gap-1.5">
+              <i class="fa-solid fa-image"></i> View Pose & Steps
+            </button>
+            <button type="button" onclick="toggleExerciseDone('${ex.id}')" class="text-xs font-bold px-3 py-1 rounded-xl transition ${
+              done ? 'bg-sage-200/70 text-sage-700' : 'bg-sage-500 text-white hover:bg-sage-600'
+            }">
+              ${done ? 'Completed ✓' : 'Mark Done'}
+            </button>
+          </div>
+        `;
+        list.appendChild(card);
+      });
+    }
+
+    function toggleExerciseDone(exId) {
+      const todayStr = getTodayDateStr();
+      if (!appState.exerciseChecks[todayStr]) appState.exerciseChecks[todayStr] = {};
+      const checks = appState.exerciseChecks[todayStr];
+      checks[exId] = !checks[exId];
+      saveState(checks[exId] ? 'Movement completed! ✨' : '');
+      renderExerciseTab();
+    }
+
+    // ==========================================
+    // TAB 4: MEMORIES SCRAPBOOK (SLIDES + STICKERS)
+    // ==========================================
+    const MILESTONE_STICKERS = [
+      // Special Moments & Good News
+      { id: 'got_news', category: 'moments', emoji: '🎉', subIcon: '➕', label: 'Got Pregnancy News!', bg: 'bg-gradient-to-br from-rose-100 to-peach-100', text: 'text-rose-800', accent: 'bg-rose-500 text-white' },
+      { id: 'first_scan', category: 'moments', emoji: '🩺', subIcon: '💓', label: 'First Ultrasound', bg: 'bg-gradient-to-br from-sky-100 to-indigo-100', text: 'text-sky-900', accent: 'bg-sky-600 text-white' },
+      { id: 'first_kick', category: 'moments', emoji: '👣', subIcon: '🦋', label: 'First Baby Kick', bg: 'bg-gradient-to-br from-amber-100 to-peach-100', text: 'text-amber-900', accent: 'bg-amber-500 text-white' },
+      { id: 'hearing_parents', category: 'moments', emoji: '🎶', subIcon: '💛', label: 'Hearing Mom & Dad', bg: 'bg-gradient-to-br from-purple-100 to-pink-100', text: 'text-purple-900', accent: 'bg-purple-600 text-white' },
+      { id: 'bump_growing', category: 'moments', emoji: '🤰', subIcon: '🌸', label: 'Baby Bump Growing', bg: 'bg-gradient-to-br from-peach-100 to-amber-50', text: 'text-peach-600', accent: 'bg-peach-500 text-white' },
+      { id: 'craving_time', category: 'moments', emoji: '🥭', subIcon: '😋', label: 'Craving Time', bg: 'bg-gradient-to-br from-yellow-100 to-orange-100', text: 'text-orange-900', accent: 'bg-orange-500 text-white' },
+      { id: 'baby_shower', category: 'moments', emoji: '🪷', subIcon: '🎁', label: 'Dohale Jevan / Shower', bg: 'bg-gradient-to-br from-pink-100 to-rose-100', text: 'text-pink-900', accent: 'bg-pink-600 text-white' },
+      { id: 'hospital_bag', category: 'moments', emoji: '🧳', subIcon: '🧸', label: 'Hospital Bag Ready', bg: 'bg-gradient-to-br from-teal-100 to-sage-100', text: 'text-teal-900', accent: 'bg-teal-600 text-white' },
+      { id: 'welcome_baby', category: 'moments', emoji: '👶', subIcon: '👑', label: 'Welcome Baby!', bg: 'bg-gradient-to-br from-amber-100 via-rose-100 to-peach-100', text: 'text-rose-900', accent: 'bg-rose-600 text-white' },
+
+      // 1st to 9th Month Milestone Badges
+      { id: 'month_1', category: 'months', emoji: '🌱', subIcon: '1', label: '1st Month', bg: 'bg-gradient-to-br from-emerald-100 to-sage-100', text: 'text-emerald-900', accent: 'bg-emerald-600 text-white' },
+      { id: 'month_2', category: 'months', emoji: '🍓', subIcon: '2', label: '2nd Month', bg: 'bg-gradient-to-br from-rose-100 to-pink-100', text: 'text-rose-900', accent: 'bg-rose-500 text-white' },
+      { id: 'month_3', category: 'months', emoji: '🍋', subIcon: '3', label: '3rd Month', bg: 'bg-gradient-to-br from-amber-100 to-yellow-100', text: 'text-amber-900', accent: 'bg-amber-500 text-white' },
+      { id: 'month_4', category: 'months', emoji: '🥑', subIcon: '4', label: '4th Month', bg: 'bg-gradient-to-br from-lime-100 to-sage-100', text: 'text-lime-900', accent: 'bg-lime-600 text-white' },
+      { id: 'month_5', category: 'months', emoji: '🥭', subIcon: '5', label: '5th Month', bg: 'bg-gradient-to-br from-orange-100 to-peach-100', text: 'text-orange-900', accent: 'bg-orange-500 text-white' },
+      { id: 'month_6', category: 'months', emoji: '🌽', subIcon: '6', label: '6th Month', bg: 'bg-gradient-to-br from-yellow-100 to-amber-100', text: 'text-yellow-900', accent: 'bg-yellow-600 text-white' },
+      { id: 'month_7', category: 'months', emoji: '🥥', subIcon: '7', label: '7th Month', bg: 'bg-gradient-to-br from-cyan-100 to-sky-100', text: 'text-cyan-900', accent: 'bg-cyan-600 text-white' },
+      { id: 'month_8', category: 'months', emoji: '🍍', subIcon: '8', label: '8th Month', bg: 'bg-gradient-to-br from-fuchsia-100 to-pink-100', text: 'text-fuchsia-900', accent: 'bg-fuchsia-600 text-white' },
+      { id: 'month_9', category: 'months', emoji: '🍉', subIcon: '9', label: '9th Month', bg: 'bg-gradient-to-br from-rose-100 via-peach-100 to-amber-100', text: 'text-rose-900', accent: 'bg-rose-600 text-white' }
+    ];
+
+    function resolveSticker(stickerKey) {
+      const found = MILESTONE_STICKERS.find(s => s.id === stickerKey);
+      if (found) return found;
+      return {
+        id: stickerKey,
+        emoji: stickerKey || '💛',
+        subIcon: '✨',
+        label: 'Sweet Memory',
+        bg: 'bg-gradient-to-br from-peach-100 to-cream-100',
+        text: 'text-sage-700',
+        accent: 'bg-peach-500 text-white'
+      };
+    }
+
+    const SLIDE_THEMES = [
+      { bg: 'from-peach-50 via-white to-cream-100', border: 'border-peach-200', badge: 'bg-peach-100 text-peach-600' },
+      { bg: 'from-sage-50 via-white to-cream-100', border: 'border-sage-200', badge: 'bg-sage-100 text-sage-700' },
+      { bg: 'from-amber-50/70 via-white to-peach-50/60', border: 'border-amber-200/80', badge: 'bg-amber-100 text-amber-800' },
+      { bg: 'from-rose-50/70 via-white to-cream-100', border: 'border-rose-200/80', badge: 'bg-rose-100 text-rose-700' }
+    ];
+
+    function toggleMemoryViewMode() {
+      memoryViewMode = memoryViewMode === 'slide' ? 'list' : 'slide';
+      document.getElementById('mem-view-label').textContent = memoryViewMode === 'slide' ? 'List' : 'Slides';
+      renderMemoriesTab();
+    }
+
+    function navigateMemorySlide(delta) {
+      const total = (appState.memories || []).length;
+      if (total === 0) return;
+      currentMemorySlideIdx = Math.min(total - 1, Math.max(0, currentMemorySlideIdx + delta));
+      renderMemoriesTab();
+    }
+
+    function goToMemorySlide(idx) {
+      currentMemorySlideIdx = idx;
+      renderMemoriesTab();
+    }
+
+    function renderDieCutStickerBadge(stickerKey, rotationClass = '-rotate-2', size = 'md') {
+      const s = resolveSticker(stickerKey);
+      if (size === 'hero') {
+        return `
+          <div class="diecut-sticker inline-flex flex-col items-center justify-center px-4 py-3 rounded-3xl ${s.bg} ${s.text} transform ${rotationClass} select-none">
+            <div class="relative flex items-center justify-center mb-1">
+              <span class="text-4xl leading-none drop-shadow-xs">${escapeHtml(s.emoji)}</span>
+              <span class="absolute -top-1.5 -right-3 px-1.5 py-0.5 rounded-full text-[10px] font-extrabold ${s.accent} shadow-xs">${escapeHtml(s.subIcon)}</span>
+            </div>
+            <span class="font-display font-bold text-xs tracking-tight text-center leading-tight">${escapeHtml(s.label)}</span>
+          </div>
+        `;
+      }
+      return `
+        <span class="diecut-sticker inline-flex items-center gap-1.5 px-3 py-1.5 rounded-2xl ${s.bg} ${s.text} transform ${rotationClass} select-none hover:scale-105 transition">
+          <span class="text-base leading-none">${escapeHtml(s.emoji)}</span>
+          <span class="font-display font-bold text-[11px] leading-tight">${escapeHtml(s.label)}</span>
+        </span>
+      `;
+    }
+
+    function buildStickerCollageHtml(stickers = []) {
+      if (!stickers || stickers.length === 0) return '';
+      const rotations = ['-rotate-2', 'rotate-2', '-rotate-1', 'rotate-3'];
+      return `
+        <div class="flex items-center gap-2 flex-wrap pt-1">
+          ${stickers
+            .map((key, i) => renderDieCutStickerBadge(key, rotations[i % rotations.length], 'md'))
+            .join('')}
+        </div>
+      `;
+    }
+
+    function renderMemoriesTab() {
+      const container = document.getElementById('memories-timeline-container');
+      const controls = document.getElementById('memory-slide-controls');
+      const dotsContainer = document.getElementById('memory-slide-dots');
+      container.innerHTML = '';
+
+      const sorted = [...(appState.memories || [])].sort((a, b) => new Date(b.date) - new Date(a.date));
+
+      if (sorted.length === 0) {
+        controls.classList.add('hidden');
+        container.innerHTML = `
+          <div class="rounded-3xl bg-white p-8 text-center border border-dashed border-peach-200 space-y-2">
+            <div class="w-12 h-12 rounded-2xl bg-peach-50 text-peach-500 flex items-center justify-center mx-auto text-2xl">
+              🤰
+            </div>
+            <p class="font-display font-bold text-sage-700">No story slides yet</p>
+            <p class="text-xs text-sage-600">Tap "Add" to create a slide with "Got Pregnancy News!" or 1st–9th Month stickers.</p>
+          </div>
+        `;
+        return;
+      }
+
+      if (currentMemorySlideIdx >= sorted.length) {
+        currentMemorySlideIdx = sorted.length - 1;
+      }
+
+      // SLIDE DECK MODE
+      if (memoryViewMode === 'slide') {
+        controls.classList.remove('hidden');
+        document.getElementById('mem-prev-btn').disabled = currentMemorySlideIdx === 0;
+        document.getElementById('mem-next-btn').disabled = currentMemorySlideIdx === sorted.length - 1;
+
+        dotsContainer.innerHTML = sorted
+          .map((_, idx) => {
+            const active = idx === currentMemorySlideIdx;
+            return `<button onclick="goToMemorySlide(${idx})" aria-label="Slide ${idx + 1}" class="h-2 rounded-full transition-all ${
+              active ? 'w-6 bg-peach-500' : 'w-2 bg-cream-200 hover:bg-peach-200'
+            }"></button>`;
+          })
+          .join('');
+
+        const mem = sorted[currentMemorySlideIdx];
+        const theme = SLIDE_THEMES[currentMemorySlideIdx % SLIDE_THEMES.length];
+        const stickers = mem.stickers && mem.stickers.length ? mem.stickers : ['got_news'];
+        const primaryStickerKey = stickers[0];
+        const heroRotations = ['-rotate-3', 'rotate-3', '-rotate-2', 'rotate-2'];
+
+        const formattedDate = mem.date
+          ? new Date(mem.date + 'T00:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+          : '';
+
+        const slideCard = document.createElement('div');
+        slideCard.id = 'active-memory-slide';
+        slideCard.className = `relative rounded-[2rem] bg-gradient-to-br ${theme.bg} border-2 ${theme.border} shadow-lg overflow-hidden transition-all duration-300 select-none`;
+
+        slideCard.addEventListener('touchstart', e => {
+          touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+        slideCard.addEventListener('touchend', e => {
+          touchEndX = e.changedTouches[0].screenX;
+          const diff = touchStartX - touchEndX;
+          if (Math.abs(diff) > 45) {
+            navigateMemorySlide(diff > 0 ? 1 : -1);
+          }
+        }, { passive: true });
+
+        const photoSection = mem.photo
+          ? `<div class="relative mx-4 mt-4 rounded-2xl overflow-hidden border-4 border-white shadow-md bg-white group">
+               <img src="${mem.photo}" alt="${escapeHtml(mem.title)}" onclick="openPhotoLightbox('${mem.id}')" class="w-full h-60 object-cover cursor-zoom-in transition duration-300 group-hover:scale-[1.02]" />
+               <div class="absolute top-2.5 left-2.5 flex gap-1.5">
+                 <button type="button" onclick="triggerQuickMemoryPhoto('${mem.id}')" class="px-2.5 py-1 rounded-full bg-black/55 hover:bg-black/75 text-white text-[11px] font-semibold backdrop-blur-xs flex items-center gap-1 transition">
+                   <i class="fa-solid fa-camera"></i> Change Photo
+                 </button>
+                 <button type="button" onclick="openPhotoLightbox('${mem.id}')" class="w-7 h-7 rounded-full bg-black/55 hover:bg-black/75 text-white text-[11px] backdrop-blur-xs flex items-center justify-center transition" title="Full Screen">
+                   <i class="fa-solid fa-expand"></i>
+                 </button>
+               </div>
+               <div class="absolute bottom-2.5 right-2.5 pointer-events-none">
+                 ${renderDieCutStickerBadge(primaryStickerKey, 'rotate-3', 'md')}
+               </div>
+             </div>`
+          : `<div class="mx-4 mt-4 rounded-3xl bg-white/85 border-2 border-dashed border-peach-200 p-4 space-y-3 shadow-2xs">
+               <div class="flex items-center justify-center gap-3 flex-wrap pt-1">
+                 ${stickers.map((sKey, idx) => renderDieCutStickerBadge(sKey, heroRotations[idx % heroRotations.length], 'hero')).join('')}
+               </div>
+               <button type="button" onclick="triggerQuickMemoryPhoto('${mem.id}')" class="w-full py-2.5 px-3 rounded-2xl bg-peach-50 hover:bg-peach-100 border border-peach-200 text-peach-600 text-xs font-bold flex items-center justify-center gap-2 transition active:scale-98">
+                 <i class="fa-solid fa-camera text-sm"></i>
+                 <span>Add Bump / Ultrasound Photo to This Slide</span>
+               </button>
+             </div>`;
+
+        slideCard.innerHTML = `
+          <!-- Top Slide Header -->
+          <div class="px-5 pt-4 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="px-3 py-1 rounded-full ${theme.badge} text-xs font-bold shadow-2xs">
+                Week ${mem.week || '?'}
+              </span>
+              <span class="text-xs text-sage-600 font-semibold">${formattedDate}</span>
+            </div>
+            <div class="flex items-center gap-1">
+              <span class="text-[11px] font-bold text-sage-600/70 mr-1">${currentMemorySlideIdx + 1}/${sorted.length}</span>
+              <button onclick="downloadMemorySlideImage('${mem.id}')" class="w-8 h-8 rounded-xl bg-white/80 hover:bg-peach-50 text-peach-600 flex items-center justify-center shadow-2xs transition" title="Download Slide as Image">
+                <i class="fa-solid fa-download text-xs"></i>
+              </button>
+              <button onclick="openMemoryModal('${mem.id}')" class="w-8 h-8 rounded-xl bg-white/80 hover:bg-white text-sage-600 flex items-center justify-center shadow-2xs transition" title="Edit Slide">
+                <i class="fa-solid fa-pen text-xs"></i>
+              </button>
+              <button onclick="deleteMemory('${mem.id}')" class="w-8 h-8 rounded-xl bg-white/80 hover:bg-rose-50 text-rose-500 flex items-center justify-center shadow-2xs transition" title="Delete Slide">
+                <i class="fa-solid fa-trash-can text-xs"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Visual Photo / Hero Milestone Stickers -->
+          ${photoSection}
+
+          <!-- Story Content -->
+          <div class="p-5 space-y-3 relative">
+            <h3 class="font-display font-bold text-xl text-sage-700 leading-snug">${escapeHtml(mem.title)}</h3>
+
+            <p class="text-sm text-sage-700/90 leading-relaxed whitespace-pre-line bg-white/80 rounded-2xl p-3.5 border border-white">
+              ${escapeHtml(mem.note)}
+            </p>
+
+            <!-- Scrapbook Sticker Strip -->
+            <div class="flex items-end justify-between gap-2 pt-1">
+              ${buildStickerCollageHtml(stickers)}
+              <span class="text-[11px] font-medium text-sage-600/75 shrink-0 flex items-center gap-1">
+                <i class="fa-solid fa-hand-pointer"></i> Swipe
+              </span>
+            </div>
+          </div>
+        `;
+
+        container.appendChild(slideCard);
+        return;
+      }
+
+      // LIST / TIMELINE MODE
+      controls.classList.add('hidden');
+      const listWrap = document.createElement('div');
+      listWrap.className = 'space-y-4';
+
+      sorted.forEach((mem, idx) => {
+        const formattedDate = mem.date
+          ? new Date(mem.date + 'T00:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+          : '';
+        const stickers = mem.stickers && mem.stickers.length ? mem.stickers : ['got_news'];
+
+        const card = document.createElement('article');
+        card.className = 'rounded-3xl bg-white border border-peach-100 shadow-sm overflow-hidden';
+
+        const photoHtml = mem.photo
+          ? `<div class="relative w-full max-h-64 overflow-hidden bg-cream-100 border-b border-cream-200 group">
+               <img src="${mem.photo}" alt="${escapeHtml(mem.title)}" onclick="openPhotoLightbox('${mem.id}')" class="w-full h-52 object-cover cursor-zoom-in" />
+               <button type="button" onclick="triggerQuickMemoryPhoto('${mem.id}')" class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-full bg-black/60 text-white text-[11px] font-semibold flex items-center gap-1">
+                 <i class="fa-solid fa-camera"></i> Change Photo
+               </button>
+             </div>`
+          : `<button type="button" onclick="triggerQuickMemoryPhoto('${mem.id}')" class="w-full py-3 px-4 bg-peach-50/70 hover:bg-peach-100/70 border-b border-peach-100 text-peach-600 text-xs font-bold flex items-center justify-center gap-2 transition">
+               <i class="fa-solid fa-camera"></i> Add Photo to Memory
+             </button>`;
+
+        card.innerHTML = `
+          ${photoHtml}
+          <div class="p-4 space-y-2.5">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="px-2.5 py-0.5 rounded-full bg-peach-100 text-peach-600 text-[11px] font-bold">Week ${mem.week || '?'}</span>
+                <span class="text-xs text-sage-600 font-medium">${formattedDate}</span>
+              </div>
+              <div class="flex items-center gap-1">
+                <button onclick="downloadMemorySlideImage('${mem.id}')" class="p-1.5 rounded-xl text-peach-600 hover:bg-peach-50 transition" title="Download Slide as Image">
+                  <i class="fa-solid fa-download text-xs"></i>
+                </button>
+                <button onclick="memoryViewMode='slide'; goToMemorySlide(${idx}); document.getElementById('mem-view-label').textContent='List';" class="px-2 py-1 rounded-xl bg-cream-100 text-sage-700 text-[11px] font-bold">
+                  View Slide
+                </button>
+                <button onclick="openMemoryModal('${mem.id}')" class="p-1.5 rounded-xl text-sage-600 hover:bg-cream-100 transition" title="Edit Memory">
+                  <i class="fa-solid fa-pen text-xs"></i>
+                </button>
+                <button onclick="deleteMemory('${mem.id}')" class="p-1.5 rounded-xl text-rose-500 hover:bg-rose-50 transition" title="Delete Memory">
+                  <i class="fa-solid fa-trash-can text-xs"></i>
+                </button>
+              </div>
+            </div>
+
+            <h3 class="font-display font-bold text-base text-sage-700">${escapeHtml(mem.title)}</h3>
+            <p class="text-sm text-sage-600 leading-relaxed whitespace-pre-line">${escapeHtml(mem.note)}</p>
+            ${buildStickerCollageHtml(stickers)}
+          </div>
+        `;
+        listWrap.appendChild(card);
+      });
+      container.appendChild(listWrap);
+    }
+
+    function setStickerCategory(cat) {
+      activeStickerCategory = cat;
+      document.querySelectorAll('.scat-btn').forEach(btn => {
+        if (btn.dataset.scat === cat) {
+          btn.classList.remove('bg-cream-100', 'text-sage-700');
+          btn.classList.add('bg-peach-500', 'text-white');
+        } else {
+          btn.classList.add('bg-cream-100', 'text-sage-700');
+          btn.classList.remove('bg-peach-500', 'text-white');
+        }
+      });
+      renderStickerPicker();
+    }
+
+    function renderStickerPicker() {
+      const grid = document.getElementById('sticker-picker-grid');
+      if (!grid) return;
+      grid.innerHTML = '';
+
+      const filtered = activeStickerCategory === 'all'
+        ? MILESTONE_STICKERS
+        : MILESTONE_STICKERS.filter(s => s.category === activeStickerCategory);
+
+      filtered.forEach(item => {
+        const isSelected = tempSelectedStickers.includes(item.id);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.onclick = () => toggleStickerSelection(item.id);
+        btn.className = `relative p-2 rounded-2xl flex flex-col items-center justify-center text-center transition active:scale-95 ${
+          isSelected
+            ? `${item.bg} ${item.text} ring-2 ring-peach-500 shadow-sm scale-[1.02]`
+            : 'bg-white border border-cream-200 text-sage-700 hover:bg-peach-50/60'
+        }`;
+        btn.innerHTML = `
+          <div class="relative mb-1">
+            <span class="text-xl leading-none">${item.emoji}</span>
+            <span class="absolute -top-1 -right-2.5 px-1 rounded-full text-[9px] font-extrabold ${item.accent}">${item.subIcon}</span>
+          </div>
+          <span class="font-display font-bold text-[10px] leading-tight line-clamp-2">${item.label}</span>
+          ${isSelected ? '<span class="absolute top-1 right-1 w-3.5 h-3.5 rounded-full bg-peach-500 text-white text-[8px] flex items-center justify-center"><i class="fa-solid fa-check"></i></span>' : ''}
+        `;
+        grid.appendChild(btn);
+      });
+    }
+
+    function toggleStickerSelection(stickerId) {
+      if (tempSelectedStickers.includes(stickerId)) {
+        tempSelectedStickers = tempSelectedStickers.filter(id => id !== stickerId);
+      } else {
+        if (tempSelectedStickers.length >= 4) {
+          tempSelectedStickers.shift();
+        }
+        tempSelectedStickers.push(stickerId);
+      }
+      renderStickerPicker();
+    }
+
+    function clearSelectedStickers() {
+      tempSelectedStickers = [];
+      renderStickerPicker();
+    }
+
+    function openMemoryModal(editId = '') {
+      document.getElementById('memory-edit-id').value = editId;
+      document.getElementById('mem-photo-input').value = '';
+
+      if (editId) {
+        const mem = appState.memories.find(m => m.id === editId);
+        if (!mem) return;
+        document.getElementById('memory-modal-heading').textContent = 'Edit Memory Slide';
+        document.getElementById('mem-title').value = mem.title;
+        document.getElementById('mem-week').value = mem.week;
+        document.getElementById('mem-date').value = mem.date;
+        document.getElementById('mem-note').value = mem.note;
+        tempMemoryPhotoBase64 = mem.photo || '';
+        tempSelectedStickers = Array.isArray(mem.stickers) ? [...mem.stickers] : ['got_news'];
+      } else {
+        document.getElementById('memory-modal-heading').textContent = 'New Memory Slide';
+        document.getElementById('mem-title').value = '';
+        document.getElementById('mem-week').value = appState.currentWeek;
+        document.getElementById('mem-date').value = getTodayDateStr();
+        document.getElementById('mem-note').value = '';
+        tempMemoryPhotoBase64 = '';
+        const estMonth = Math.min(9, Math.max(1, Math.ceil((appState.currentWeek || 1) / 4.3)));
+        tempSelectedStickers = [`month_${estMonth}`];
+      }
+
+      setStickerCategory('all');
+      updateMemoryPhotoPreview();
+      document.getElementById('memory-modal').classList.remove('hidden');
+    }
+
+    function closeMemoryModal() {
+      document.getElementById('memory-modal').classList.add('hidden');
+    }
+
+    function handleMemoryPhotoUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const img = new Image();
+        img.onload = function () {
+          const canvas = document.createElement('canvas');
+          const MAX_WIDTH = 800;
+          const scale = Math.min(1, MAX_WIDTH / img.width);
+          canvas.width = img.width * scale;
+          canvas.height = img.height * scale;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          tempMemoryPhotoBase64 = canvas.toDataURL('image/jpeg', 0.78);
+          updateMemoryPhotoPreview();
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearMemoryPhoto() {
+      tempMemoryPhotoBase64 = '';
+      document.getElementById('mem-photo-input').value = '';
+      updateMemoryPhotoPreview();
+    }
+
+    function updateMemoryPhotoPreview() {
+      const wrap = document.getElementById('mem-photo-preview-wrap');
+      const img = document.getElementById('mem-photo-preview');
+      const removeBtn = document.getElementById('mem-remove-photo-btn');
+
+      if (tempMemoryPhotoBase64) {
+        img.src = tempMemoryPhotoBase64;
+        wrap.classList.remove('hidden');
+        removeBtn.classList.remove('hidden');
+      } else {
+        img.src = '';
+        wrap.classList.add('hidden');
+        removeBtn.classList.add('hidden');
+      }
+    }
+
+    function saveMemoryEntry() {
+      const editId = document.getElementById('memory-edit-id').value;
+      const title = document.getElementById('mem-title').value.trim();
+      const week = parseInt(document.getElementById('mem-week').value) || appState.currentWeek;
+      const date = document.getElementById('mem-date').value || getTodayDateStr();
+      const note = document.getElementById('mem-note').value.trim();
+
+      if (!title || !note) {
+        showToast('Please add a title and memory note');
+        return;
+      }
+
+      if (editId) {
+        const idx = appState.memories.findIndex(m => m.id === editId);
+        if (idx !== -1) {
+          appState.memories[idx] = {
+            ...appState.memories[idx],
+            title,
+            week,
+            date,
+            photo: tempMemoryPhotoBase64,
+            stickers: [...tempSelectedStickers],
+            note
+          };
+        }
+        saveState('Memory slide updated!');
+      } else {
+        appState.memories.unshift({
+          id: 'mem_' + Date.now(),
+          title,
+          week,
+          date,
+          photo: tempMemoryPhotoBase64,
+          stickers: [...tempSelectedStickers],
+          note
+        });
+        currentMemorySlideIdx = 0;
+        saveState('New memory slide added! 💛');
+      }
+
+      renderMemoriesTab();
+      closeMemoryModal();
+    }
+
+    function deleteMemory(id) {
+      appState.memories = appState.memories.filter(m => m.id !== id);
+      saveState('Memory removed');
+      renderMemoriesTab();
+    }
+
+    function triggerQuickMemoryPhoto(memId) {
+      quickPhotoMemoryId = memId;
+      const input = document.getElementById('quick-mem-photo-input');
+      input.value = '';
+      input.click();
+    }
+
+    function handleQuickMemoryPhoto(event) {
+      const file = event.target.files[0];
+      if (!file || !quickPhotoMemoryId) return;
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const img = new Image();
+        img.onload = function () {
+          const canvas = document.createElement('canvas');
+          const MAX_WIDTH = 800;
+          const scale = Math.min(1, MAX_WIDTH / img.width);
+          canvas.width = img.width * scale;
+          canvas.height = img.height * scale;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          const compressed = canvas.toDataURL('image/jpeg', 0.8);
+
+          const idx = appState.memories.findIndex(m => m.id === quickPhotoMemoryId);
+          if (idx !== -1) {
+            appState.memories[idx].photo = compressed;
+            saveState('Memory photo saved! 📸');
+            renderMemoriesTab();
+          }
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function openPhotoLightbox(memId) {
+      const mem = appState.memories.find(m => m.id === memId);
+      if (!mem || !mem.photo) return;
+      document.getElementById('lightbox-img').src = mem.photo;
+      document.getElementById('lightbox-caption').textContent = mem.title;
+      document.getElementById('lightbox-week').textContent = `Week ${mem.week || '?'}`;
+      document.getElementById('photo-lightbox-modal').classList.remove('hidden');
+    }
+
+    function closePhotoLightbox() {
+      document.getElementById('photo-lightbox-modal').classList.add('hidden');
+    }
+
+    // Download a Memory Slide as a High-Resolution Scrapbook PNG Image
+    function downloadMemorySlideImage(memId) {
+      const mem = (appState.memories || []).find(m => m.id === memId);
+      if (!mem) return;
+
+      showToast('Preparing slide image...');
+
+      const renderAndSave = (loadedImg) => {
+        const canvas = document.createElement('canvas');
+        const W = 900;
+        const padding = 54;
+        const innerW = W - padding * 2;
+        const ctx = canvas.getContext('2d');
+
+        // Pre-calculate wrapped lines for title and note
+        ctx.font = 'bold 40px "Quicksand", sans-serif';
+        const titleLines = wrapCanvasText(ctx, mem.title || 'Sweet Memory', innerW);
+
+        ctx.font = '500 26px "Plus Jakarta Sans", sans-serif';
+        const noteLines = wrapCanvasText(ctx, mem.note || '', innerW - 48);
+
+        const photoBoxH = loadedImg ? 480 : 190;
+        const stickersH = 74;
+        const headerH = 95;
+        const noteBoxH = Math.max(120, noteLines.length * 38 + 44);
+        const H = headerH + photoBoxH + 34 + (titleLines.length * 48) + 22 + noteBoxH + 28 + stickersH + 64;
+
+        canvas.width = W;
+        canvas.height = H;
+
+        // Warm pastel background gradient
+        const grad = ctx.createLinearGradient(0, 0, W, H);
+        grad.addColorStop(0, '#FFF5F0');
+        grad.addColorStop(0.5, '#FFFDF9');
+        grad.addColorStop(1, '#F3F7F4');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, W, H);
+
+        // Outer decorative scrapbook border
+        ctx.strokeStyle = '#FFCCB3';
+        ctx.lineWidth = 6;
+        roundRectPath(ctx, 18, 18, W - 36, H - 36, 36);
+        ctx.stroke();
+
+        // Header: Week Pill & Date
+        ctx.fillStyle = '#FFE6D9';
+        roundRectPath(ctx, padding, 46, 155, 44, 22);
+        ctx.fill();
+        ctx.fillStyle = '#D1603C';
+        ctx.font = 'bold 21px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText(`Week ${mem.week || '?'}`, padding + 28, 75);
+
+        const dateLabel = mem.date
+          ? new Date(mem.date + 'T00:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+          : '';
+        ctx.fillStyle = '#52755E';
+        ctx.font = '600 21px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText(dateLabel, padding + 175, 75);
+
+        // Brand watermark on top right
+        ctx.fillStyle = '#6B9078';
+        ctx.font = 'bold 20px "Quicksand", sans-serif';
+        ctx.textAlign = 'right';
+        ctx.fillText("Father Guide ♥", W - padding, 75);
+        ctx.textAlign = 'left';
+
+        let curY = headerH + 14;
+        const stickers = mem.stickers && mem.stickers.length ? mem.stickers : ['got_news'];
+
+        // Photo Frame or Hero Sticker Banner
+        if (loadedImg) {
+          ctx.save();
+          ctx.fillStyle = '#FFFFFF';
+          roundRectPath(ctx, padding, curY, innerW, photoBoxH, 28);
+          ctx.fill();
+          ctx.clip();
+
+          const imgRatio = loadedImg.width / loadedImg.height;
+          const boxRatio = innerW / photoBoxH;
+          let drawW = innerW, drawH = photoBoxH, drawX = padding, drawY = curY;
+          if (imgRatio > boxRatio) {
+            drawW = photoBoxH * imgRatio;
+            drawX = padding - (drawW - innerW) / 2;
+          } else {
+            drawH = innerW / imgRatio;
+            drawY = curY - (drawH - photoBoxH) / 2;
+          }
+          ctx.drawImage(loadedImg, drawX, drawY, drawW, drawH);
+          ctx.restore();
+
+          ctx.strokeStyle = '#FFFFFF';
+          ctx.lineWidth = 8;
+          roundRectPath(ctx, padding, curY, innerW, photoBoxH, 28);
+          ctx.stroke();
+        } else {
+          ctx.fillStyle = '#FFFFFF';
+          roundRectPath(ctx, padding, curY, innerW, photoBoxH, 28);
+          ctx.fill();
+          ctx.strokeStyle = '#FFCCB3';
+          ctx.lineWidth = 3;
+          ctx.stroke();
+
+          // Draw large milestone badges centered
+          const primary = resolveSticker(stickers[0]);
+          ctx.font = '64px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(primary.emoji, W / 2, curY + 95);
+          ctx.fillStyle = '#D1603C';
+          ctx.font = 'bold 26px "Quicksand", sans-serif';
+          ctx.fillText(primary.label, W / 2, curY + 148);
+          ctx.textAlign = 'left';
+        }
+
+        curY += photoBoxH + 46;
+
+        // Title
+        ctx.fillStyle = '#3D5947';
+        ctx.font = 'bold 40px "Quicksand", sans-serif';
+        titleLines.forEach(line => {
+          ctx.fillText(line, padding, curY);
+          curY += 48;
+        });
+
+        curY += 10;
+
+        // Note Card
+        ctx.fillStyle = '#FFFFFF';
+        roundRectPath(ctx, padding, curY, innerW, noteBoxH, 24);
+        ctx.fill();
+        ctx.strokeStyle = '#E2ECE5';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.fillStyle = '#3D5947';
+        ctx.font = '500 26px "Plus Jakarta Sans", sans-serif';
+        let noteY = curY + 44;
+        noteLines.forEach(line => {
+          ctx.fillText(line, padding + 24, noteY);
+          noteY += 38;
+        });
+
+        curY += noteBoxH + 26;
+
+        // Sticker Badges Strip
+        let chipX = padding;
+        stickers.forEach(sKey => {
+          const s = resolveSticker(sKey);
+          const chipLabel = `${s.emoji} ${s.label}`;
+          ctx.font = 'bold 20px "Quicksand", sans-serif';
+          const chipW = ctx.measureText(chipLabel).width + 36;
+          if (chipX + chipW <= W - padding) {
+            ctx.fillStyle = '#FFE6D9';
+            roundRectPath(ctx, chipX, curY, chipW, 46, 23);
+            ctx.fill();
+            ctx.strokeStyle = '#FFFFFF';
+            ctx.lineWidth = 3;
+            ctx.stroke();
+            ctx.fillStyle = '#3D5947';
+            ctx.fillText(chipLabel, chipX + 18, curY + 30);
+            chipX += chipW + 14;
+          }
+        });
+
+        // Trigger PNG Download
+        const safeName = (mem.title || 'Memory_Slide').replace(/[^a-z0-9]+/gi, '_').slice(0, 32);
+        const link = document.createElement('a');
+        link.download = `Father_Guide_${safeName}.png`;
+        link.href = canvas.toDataURL('image/png');
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        showToast('Memory slide downloaded! 🖼️');
+      };
+
+      if (mem.photo) {
+        const img = new Image();
+        img.onload = () => renderAndSave(img);
+        img.onerror = () => renderAndSave(null);
+        img.src = mem.photo;
+      } else {
+        renderAndSave(null);
+      }
+    }
+
+    function roundRectPath(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.lineTo(x + w - r, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+      ctx.lineTo(x + w, y + h - r);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      ctx.lineTo(x + r, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+      ctx.lineTo(x, y + r);
+      ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.closePath();
+    }
+
+    function wrapCanvasText(ctx, text, maxWidth) {
+      const paragraphs = String(text || '').split('\n');
+      const lines = [];
+      paragraphs.forEach(para => {
+        const words = para.split(' ');
+        let current = '';
+        words.forEach(word => {
+          const test = current ? `${current} ${word}` : word;
+          if (ctx.measureText(test).width > maxWidth && current) {
+            lines.push(current);
+            current = word;
+          } else {
+            current = test;
+          }
+        });
+        if (current) lines.push(current);
+      });
+      return lines;
+    }
+
+    // ==========================================
+    // BACKUP EXPORT (JSON) & SECURITY HELPER
+    // ==========================================
+    function exportBackup() {
+      try {
+        const dataStr = JSON.stringify(appState, null, 2);
+        const blob = new Blob([dataStr], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `Father_Guide_Backup_${getTodayDateStr()}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Backup JSON downloaded!');
+      } catch (e) {
+        console.error(e);
+        showToast('Could not export backup');
+      }
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    // ==========================================
+    // INITIALIZE APP ON LOAD
+    // ==========================================
+    function registerPwaSupport() {
+      try {
+        // Generate custom heart-bump app icon on canvas for Home Screen & APK packaging
+        const iconCanvas = document.createElement('canvas');
+        iconCanvas.width = 512;
+        iconCanvas.height = 512;
+        const ictx = iconCanvas.getContext('2d');
+        const igrad = ictx.createLinearGradient(0, 0, 512, 512);
+        igrad.addColorStop(0, '#F49776');
+        igrad.addColorStop(1, '#E87A56');
+        ictx.fillStyle = igrad;
+        roundRectPath(ictx, 0, 0, 512, 512, 110);
+        ictx.fill();
+        ictx.font = '260px sans-serif';
+        ictx.textAlign = 'center';
+        ictx.textBaseline = 'middle';
+        ictx.fillText('🤰', 256, 268);
+        const iconUrl = iconCanvas.toDataURL('image/png');
+
+        const appleIcon = document.createElement('link');
+        appleIcon.rel = 'apple-touch-icon';
+        appleIcon.href = iconUrl;
+        document.head.appendChild(appleIcon);
+
+        // A real manifest.json is linked in <head>; skip the generated one
+        if (document.querySelector('link[rel="manifest"]')) return;
+        const manifestObj = {
+          name: "Father Guide",
+          short_name: "Father Guide",
+          description: "Daily & Weekly Pregnancy Wellness, Diet, Exercise & Memory Scrapbook",
+          start_url: "./",
+          display: "standalone",
+          background_color: "#FDF7EE",
+          theme_color: "#E87A56",
+          icons: [{ src: iconUrl, sizes: "512x512", type: "image/png", purpose: "any maskable" }]
+        };
+        const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+        const manifestLink = document.createElement('link');
+        manifestLink.rel = 'manifest';
+        manifestLink.href = URL.createObjectURL(manifestBlob);
+        document.head.appendChild(manifestLink);
+      } catch (err) {
+        console.warn('PWA metadata skipped:', err);
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      setAppPalette(appState.palette || 'rose', false);
+      registerPwaSupport();
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+        navigator.serviceWorker.register('sw.js').catch(err => console.warn('SW skipped:', err));
+      }
+      renderWeekHeaderAndCard();
+      renderTodayTab();
+      renderDietTab();
+      renderExerciseTab();
+      renderMemoriesTab();
+      updateTimerUI();
+      switchTab('today');
+    });
+  </script>
+</body>
+</html>
